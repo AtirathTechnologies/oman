@@ -1,0 +1,4415 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Oman Business Partners - Premier B2B solutions connecting Omani businesses with strategic partners, market opportunities, and growth solutions.">
+    <title>Oman Business Partners | Strategic B2B Solutions & Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/oman.png">
+    <style>
+        :root {
+            --oman-red: #ea0e0e;
+            --oman-white: #FFFFFF;
+            --oman-green: #048504;
+            --text-dark: #1a202c;
+            --text-gray: #4a5568;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Oman Flag Background Pattern */
+        .oman-flag-bg {
+            background: 
+                linear-gradient(135deg, 
+                    rgba(219, 22, 22, 0.02) 0%, 
+                    rgba(219, 22, 22, 0.02) 33%, 
+                    rgba(255, 255, 255, 0.02) 33%, 
+                    rgba(255, 255, 255, 0.02) 66%, 
+                    rgba(0, 128, 0, 0.02) 66%, 
+                    rgba(0, 128, 0, 0.02) 100%);
+            position: relative;
+        }
+
+        .oman-flag-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(219, 22, 22, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 128, 0, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Header with Oman Flag Theme */
+        .header-flag {
+            background: linear-gradient(135deg, 
+                var(--oman-red) 0%, 
+                var(--oman-red) 33%, 
+                var(--oman-white) 33%, 
+                var(--oman-white) 66%, 
+                var(--oman-green) 66%, 
+                var(--oman-green) 100%);
+            background-size: 300% 300%;
+            animation: flagGradient 8s ease infinite;
+        }
+
+        @keyframes flagGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* B2B Professional Buttons */
+        .btn-b2b {
+            background: linear-gradient(135deg, var(--oman-red), #b31212);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(219, 22, 22, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-b2b::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .btn-b2b:hover::before {
+            left: 100%;
+        }
+
+        .btn-b2b:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(219, 22, 22, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--oman-red);
+            color: var(--oman-red);
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--oman-red);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-signout {
+            background: transparent;
+            border: 2px solid #4a5568;
+            color: #4a5568;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn-signout:hover {
+            background-color: #4a5568;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Professional Cards */
+        .card-b2b {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 28px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .card-b2b:hover {
+            border-color: var(--oman-red);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(219, 22, 22, 0.08);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            background: white;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Form Styling */
+        .input-b2b {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            color: var(--text-dark);
+            padding: 12px 16px;
+            border-radius: 8px;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .input-b2b:focus {
+            outline: none;
+            border-color: var(--oman-red);
+            box-shadow: 0 0 0 3px rgba(219, 22, 22, 0.1);
+            background: white;
+        }
+
+        /* Navigation Dropdown */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 240px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 12px 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-dropdown:hover .nav-dropdown-content {
+            display: block;
+        }
+
+        .nav-dropdown-content a {
+            display: flex;
+            align-items: center;
+            padding: 10px 24px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .nav-dropdown-content a:hover {
+            background: rgba(219, 22, 22, 0.05);
+            color: var(--oman-red);
+            padding-left: 28px;
+        }
+
+        /* Oman Color Classes */
+        .text-oman-red {
+            color: var(--oman-red);
+        }
+
+        .text-oman-green {
+            color: var(--oman-green);
+        }
+
+        .bg-oman-red {
+            background-color: var(--oman-red);
+        }
+
+        .bg-oman-green {
+            background-color: var(--oman-green);
+        }
+
+        /* Stat Counter */
+        .stat-number {
+            font-weight: 800;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--oman-red), var(--oman-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Solution Cards */
+        .solution-card {
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+        }
+
+        .solution-card:hover .solution-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .solution-icon {
+            transition: transform 0.4s ease;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Partnership Badges */
+        .partnership-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            background: rgba(219, 22, 22, 0.1);
+            color: var(--oman-red);
+        }
+
+        .partnership-badge.green {
+            background: rgba(0, 128, 0, 0.1);
+            color: var(--oman-green);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--oman-red), var(--oman-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hero Section Background */
+        .hero-bg {
+            background: linear-gradient(135deg, 
+                rgba(219, 22, 22, 0.05) 0%, 
+                rgba(255, 255, 255, 0.05) 50%, 
+                rgba(0, 128, 0, 0.05) 100%);
+            position: relative;
+        }
+
+        /* Section Title */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--oman-red), var(--oman-green));
+            border-radius: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a202c, #2d3748);
+            color: white;
+        }
+
+        footer a:hover {
+            color: var(--oman-red) !important;
+        }
+
+        /* Active Navigation Link */
+        .nav-link.active {
+            color: var(--oman-red) !important;
+            font-weight: 700;
+        }
+
+        /* Professional Sections */
+        .professional-section {
+            padding: 80px 0;
+        }
+
+        @media (max-width: 768px) {
+            .professional-section {
+                padding: 60px 0;
+            }
+        }
+
+        /* Testimonial Styling */
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border-left: 4px solid var(--oman-red);
+        }
+
+        /* Business Chart */
+        .business-chart {
+            position: relative;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Industry Icons */
+        .industry-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            background: linear-gradient(135deg, rgba(219, 22, 22, 0.1), rgba(0, 128, 0, 0.1));
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* Page transitions */
+        .page-transition {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Loading Animation */
+        .loading-bar {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--oman-red), var(--oman-green));
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+        }
+
+        /* Optimize text sizes */
+        .hero-heading {
+            font-size: 3rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-heading {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-heading {
+                font-size: 2rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Grid spacing optimization */
+        .grid-spacing {
+            gap: 1.5rem;
+        }
+
+        /* Compact text */
+        .compact-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Authentication Pages */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(248, 250, 252, 0.95);
+            position: relative;
+            z-index: 100;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #e2e8f0;
+            margin: 0 auto;
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--oman-red), var(--oman-green));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 20px rgba(219, 22, 22, 0.15);
+        }
+
+        .auth-logo-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--oman-red), var(--oman-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .auth-divider span {
+            padding: 0 15px;
+        }
+
+        .social-auth {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-btn:hover {
+            border-color: var(--oman-red);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(219, 22, 22, 0.1);
+        }
+
+        .social-btn i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .social-btn.google i {
+            color: #DB4437;
+        }
+
+        .social-btn.linkedin i {
+            color: #0077B5;
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .auth-link a {
+            color: var(--oman-red);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Password visibility toggle */
+        .password-input {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* Terms and conditions */
+        .terms-text {
+            font-size: 12px;
+            color: var(--text-gray);
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+
+        .terms-text a {
+            color: var(--oman-red);
+            text-decoration: none;
+        }
+
+        .terms-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive adjustments for auth pages */
+        @media (max-width: 640px) {
+            .auth-card {
+                padding: 30px 20px;
+            }
+            
+            .social-auth {
+                flex-direction: column;
+            }
+        }
+        
+        /* New section styles */
+        .team-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .blog-card {
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .blog-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--oman-red);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .feedback-form {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Fix for auth pages positioning */
+        .auth-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            background: rgba(248, 250, 252, 0.95);
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        /* Hide auth pages by default */
+        .auth-page-container {
+            display: none;
+        }
+        
+        .auth-page-container.active {
+            display: block;
+        }
+        
+        /* Close button for auth pages */
+        .auth-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .auth-close-btn:hover {
+            color: var(--oman-red);
+        }
+        
+        /* Checkbox styles for industries dropdown */
+        .industry-checkbox {
+            display: flex;
+            align-items: center;
+            padding: 8px 24px;
+            transition: all 0.2s ease;
+        }
+        
+        .industry-checkbox:hover {
+            background: rgba(219, 22, 22, 0.05);
+        }
+        
+        .industry-checkbox input[type="checkbox"] {
+            margin-right: 10px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--oman-red);
+        }
+        
+        .industry-checkbox label {
+            cursor: pointer;
+            width: 100%;
+            padding: 4px 0;
+        }
+
+        /* User menu styles */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-menu-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 8px 0;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-menu:hover .user-menu-content {
+            display: block;
+        }
+
+        .user-menu-content a {
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .user-menu-content a:hover {
+            background: rgba(219, 22, 22, 0.05);
+            color: var(--oman-red);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--oman-red), var(--oman-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-info.active {
+            display: flex;
+        }
+
+        .user-info .user-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        /* Sign Out Page Styles */
+        .signout-page {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, 
+                rgba(219, 22, 22, 0.03) 0%, 
+                rgba(255, 255, 255, 0.03) 50%, 
+                rgba(0, 128, 0, 0.03) 100%);
+        }
+
+        .signout-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #e2e8f0;
+            margin: 0 auto;
+            text-align: center;
+            border-top: 4px solid var(--oman-red);
+        }
+
+        .signout-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--oman-red), var(--oman-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 8px 25px rgba(219, 22, 22, 0.15);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .signout-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .signout-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .signout-message {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Home Section Styles - UPDATED FOR CENTERED DESIGN */
+        #home {
+            background: linear-gradient(135deg, 
+                rgba(219, 22, 22, 0.03) 0%, 
+                rgba(255, 255, 255, 0.03) 50%, 
+                rgba(0, 128, 0, 0.03) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(219, 22, 22, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(0, 128, 0, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .home-container {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 40px 20px;
+        }
+
+        .home-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .home-title {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .home-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        .home-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .home-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        /* Industries Section Styles */
+        #industries {
+            background: linear-gradient(to bottom, white, #f8fafc);
+            position: relative;
+        }
+
+        #industries::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--oman-red), var(--oman-green));
+            z-index: 1;
+        }
+
+        .industry-card {
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .industry-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--oman-red);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .industry-card:hover::before {
+            transform: translateY(0);
+        }
+
+        .industry-card:hover {
+            border-color: var(--oman-red);
+            transform: translateY(-5px);
+        }
+
+        /* Partnership Success Section Styles */
+        #partnership-success {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            position: relative;
+        }
+
+        #partnership-success::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--oman-green), var(--oman-red));
+            z-index: 1;
+        }
+
+        .partnership-stats-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .partnership-stats-image {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .partnership-stats-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .stats-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .stat-highlight-item {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-highlight-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--oman-red);
+        }
+
+        .stat-highlight-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-highlight-value.growth {
+            background: linear-gradient(135deg, var(--oman-red), #b31212);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-highlight-value.success {
+            background: linear-gradient(135deg, var(--oman-green), #026d02);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-highlight-value.avg-growth {
+            background: linear-gradient(135deg, #db9216, #ff6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-highlight-value.roi {
+            background: linear-gradient(135deg, #4a00b0, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-highlight-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .stat-highlight-description {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.4;
+        }
+
+        /* About Section Styles */
+        #about {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            position: relative;
+        }
+
+        #about .mission-statement {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-gray);
+            position: relative;
+            padding-left: 24px;
+        }
+
+        #about .mission-statement::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--oman-red), var(--oman-green));
+            border-radius: 2px;
+        }
+
+        /* Services Section Styles */
+        #services {
+            background: white;
+            position: relative;
+        }
+
+        #services::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+        }
+
+        .service-card {
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(219, 22, 22, 0.02));
+            border-radius: 12px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Blog Section Styles */
+        #blog {
+            background: white;
+            position: relative;
+        }
+
+        .blog-post-card {
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .blog-post-card:hover {
+            border-left-color: var(--oman-red);
+            transform: translateX(5px);
+        }
+
+        .blog-post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(219, 22, 22, 0.03));
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .blog-post-card:hover::before {
+            transform: translateX(0);
+        }
+
+        /* Join Us Section Styles */
+        #join-us {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            position: relative;
+        }
+
+        #join-us::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--oman-red), var(--oman-green));
+        }
+
+        .job-opportunity {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--oman-red);
+            transition: all 0.3s ease;
+        }
+
+        .job-opportunity:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Feedback Section Styles */
+        #feedback {
+            background: white;
+            position: relative;
+        }
+
+        .feedback-rating-star {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .feedback-rating-star:hover {
+            transform: scale(1.2);
+        }
+
+        .feedback-rating-star.active {
+            color: #fbbf24;
+            transform: scale(1.2);
+        }
+
+        .feedback-scale-item {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .feedback-scale-item:hover {
+            background-color: var(--oman-red);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .feedback-scale-item.active {
+            background-color: var(--oman-red);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Contact Section Styles */
+        #contact {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            position: relative;
+        }
+
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--oman-red), var(--oman-green));
+        }
+
+        .contact-info-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .contact-info-item:hover {
+            border-left-color: var(--oman-red);
+            transform: translateX(5px);
+        }
+
+        .contact-form-group {
+            position: relative;
+        }
+
+        .contact-form-group::after {
+            content: '*';
+            position: absolute;
+            top: 0;
+            right: 10px;
+            color: var(--oman-red);
+            font-weight: bold;
+        }
+
+        /* Section Header Styles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--oman-red), var(--oman-green));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        /* Stats Container Styles */
+        .stats-container {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: linear-gradient(135deg, rgba(219, 22, 22, 0.05), rgba(0, 128, 0, 0.05));
+            transform: translateY(-3px);
+        }
+
+        /* Button Container Styles */
+        .button-container {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        /* Content Grid Styles */
+        .content-grid {
+            display: grid;
+            gap: 32px;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Card Grid Styles */
+        .card-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .card-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Form Container Styles */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Progress Bar Styles */
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--oman-red), var(--oman-green));
+            border-radius: 4px;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--oman-red), var(--oman-green));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            background: var(--oman-red);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tag Styles */
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(219, 22, 22, 0.1);
+            color: var(--oman-red);
+            border-radius: 16px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .tag:hover {
+            background: var(--oman-red);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .tag-green {
+            background: rgba(0, 128, 0, 0.1);
+            color: var(--oman-green);
+        }
+
+        .tag-green:hover {
+            background: var(--oman-green);
+            color: white;
+        }
+
+        /* Divider Styles */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+            margin: 48px 0;
+        }
+
+        /* Highlight Text */
+        .highlight-text {
+            background: linear-gradient(135deg, rgba(219, 22, 22, 0.1), rgba(0, 128, 0, 0.1));
+            padding: 4px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        /* Badge Styles */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: var(--oman-red);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-green {
+            background: var(--oman-green);
+        }
+
+        /* Tooltip Styles */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-dark);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            z-index: 1000;
+            margin-bottom: 8px;
+        }
+
+        .tooltip:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: var(--text-dark);
+            margin-bottom: -4px;
+            z-index: 1000;
+        }
+
+        /* Loading States */
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            to {
+                left: 100%;
+            }
+        }
+
+        /* Success/Error States */
+        .success-state {
+            border-color: var(--oman-green) !important;
+            background-color: rgba(0, 128, 0, 0.05) !important;
+        }
+
+        .error-state {
+            border-color: #e53e3e !important;
+            background-color: rgba(229, 62, 62, 0.05) !important;
+        }
+
+        /* Animation Delays */
+        .delay-100 {
+            animation-delay: 100ms;
+        }
+
+        .delay-200 {
+            animation-delay: 200ms;
+        }
+
+        .delay-300 {
+            animation-delay: 300ms;
+        }
+
+        .delay-400 {
+            animation-delay: 400ms;
+        }
+
+        .delay-500 {
+            animation-delay: 500ms;
+        }
+
+        /* Print Styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .card-b2b {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* High Contrast Mode */
+        @media (prefers-contrast: high) {
+            :root {
+                --oman-red: #b30000;
+                --oman-green: #006600;
+                --text-dark: #000000;
+                --text-gray: #333333;
+            }
+            
+            .btn-b2b {
+                border: 2px solid black;
+            }
+            
+            .card-b2b {
+                border: 2px solid black;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            .card-b2b {
+                background: #1a202c;
+                border-color: #2d3748;
+                color: #e2e8f0;
+            }
+            
+            .input-b2b {
+                background: #2d3748;
+                border-color: #4a5568;
+                color: #e2e8f0;
+            }
+            
+            .input-b2b:focus {
+                border-color: var(--oman-red);
+                background: #2d3748;
+            }
+        }
+
+        /* Industries Detail Page Styles */
+        .industry-detail-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 80px 0;
+        }
+
+        .industry-back-button {
+            background: linear-gradient(135deg, var(--oman-red), #b31212);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .industry-back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(219, 22, 22, 0.3);
+        }
+
+        .industry-detail-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--oman-red);
+        }
+
+        .industry-detail-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--oman-red), var(--oman-green));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .industry-detail-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .industry-detail-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .industry-tags {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .industry-tag {
+            padding: 6px 16px;
+            background: rgba(219, 22, 22, 0.1);
+            color: var(--oman-red);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .industry-content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .industry-content-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--oman-red);
+            padding-bottom: 10px;
+        }
+
+        .industry-feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .industry-feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .industry-feature-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--oman-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .feature-content p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .industry-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .industry-stat-card {
+            background: linear-gradient(135deg, rgba(219, 22, 22, 0.05), rgba(0, 128, 0, 0.05));
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .industry-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--oman-red);
+            margin-bottom: 5px;
+        }
+
+        .industry-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .industry-partners-section {
+            background: linear-gradient(135deg, rgba(0, 128, 0, 0.05), rgba(219, 22, 22, 0.05));
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .partner-logo {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--oman-red);
+        }
+
+        .industry-opportunities {
+            background: linear-gradient(135deg, rgba(219, 22, 22, 0.1), rgba(0, 128, 0, 0.1));
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .opportunity-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .opportunity-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--oman-green);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .opportunity-item h4 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .opportunity-item p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .industry-cta {
+            text-align: center;
+            margin-top: 40px;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--oman-red), var(--oman-green));
+            border-radius: 16px;
+            color: white;
+        }
+
+        .industry-cta h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .industry-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Oman Flag Watermark - NEW STYLES */
+        .flag-watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 300px;
+            background: 
+                linear-gradient(135deg, 
+                    rgba(219, 22, 22, 0.03) 0%, 
+                    rgba(219, 22, 22, 0.03) 33%, 
+                    rgba(255, 255, 255, 0.03) 33%, 
+                    rgba(255, 255, 255, 0.03) 66%, 
+                    rgba(0, 128, 0, 0.03) 66%, 
+                    rgba(0, 128, 0, 0.03) 100%);
+            border-radius: 20px;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.3;
+            filter: blur(20px);
+        }
+
+        /* Additional background pattern for flag watermark */
+        .flag-watermark::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(45deg, transparent 45%, rgba(219, 22, 22, 0.02) 45%, rgba(219, 22, 22, 0.02) 55%, transparent 55%),
+                linear-gradient(-45deg, transparent 45%, rgba(0, 128, 0, 0.02) 45%, rgba(0, 128, 0, 0.02) 55%, transparent 55%);
+            border-radius: 20px;
+        }
+
+        /* Responsive flag watermark */
+        @media (max-width: 768px) {
+            .flag-watermark {
+                width: 400px;
+                height: 200px;
+                opacity: 0.2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .flag-watermark {
+                width: 300px;
+                height: 150px;
+                opacity: 0.15;
+            }
+        }
+
+        /* Alternative flag watermark pattern */
+        .flag-pattern-bg {
+            position: relative;
+            z-index: 0;
+        }
+
+        .flag-pattern-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(45deg, 
+                    rgba(219, 22, 22, 0.01) 0px, 
+                    rgba(219, 22, 22, 0.01) 10px, 
+                    rgba(255, 255, 255, 0.01) 10px, 
+                    rgba(255, 255, 255, 0.01) 20px,
+                    rgba(0, 128, 0, 0.01) 20px,
+                    rgba(0, 128, 0, 0.01) 30px);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="oman-flag-bg">
+    <!-- Loading Bar -->
+    <div class="loading-bar" id="loadingBar"></div>
+
+    <!-- Oman Flag Watermark -->
+    <div class="flag-watermark"></div>
+
+    <!-- Industries Detail Page Container (Hidden by default) -->
+    <div id="industries-detail-container" class="industry-detail-page" style="display: none;">
+        <div class="container mx-auto px-4">
+            <a href="#" class="industry-back-button" id="backToIndustries">
+                <i class="fas fa-arrow-left"></i> Back to Industries
+            </a>
+            
+            <!-- Industry Detail Header -->
+            <div class="industry-detail-header" id="industry-detail-header">
+                <div class="industry-detail-icon" id="industry-detail-icon">
+                    <i class="fas fa-oil-well"></i>
+                </div>
+                <h1 class="industry-detail-title" id="industry-detail-title">Oil & Gas</h1>
+                <p class="industry-detail-subtitle" id="industry-detail-subtitle">Equipment & service providers for Oman's energy sector</p>
+                <div class="industry-tags" id="industry-tags">
+                    <span class="industry-tag">Energy</span>
+                    <span class="industry-tag">Extraction</span>
+                    <span class="industry-tag">Refining</span>
+                    <span class="industry-tag">Distribution</span>
+                </div>
+            </div>
+
+            <!-- Industry Content -->
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Left Column -->
+                <div class="lg:col-span-2">
+                    <!-- Overview Section -->
+                    <div class="industry-content-section">
+                        <h2 class="industry-content-title">Industry Overview</h2>
+                        <div id="industry-overview">
+                            <p>Oil & Gas is the backbone of Oman's economy, contributing significantly to the country's GDP and export revenues. Oman has been strategically developing its energy sector with a focus on sustainable extraction and value-added processing.</p>
+                            
+                            <p>The sector encompasses upstream activities (exploration and production), midstream (transportation and storage), and downstream (refining and distribution). Oman's strategic location along key shipping routes makes it an important player in the global energy market.</p>
+                            
+                            <div class="industry-stats-grid">
+                                <div class="industry-stat-card">
+                                    <div class="industry-stat-value">68%</div>
+                                    <div class="industry-stat-label">Of Government Revenue</div>
+                                </div>
+                                <div class="industry-stat-card">
+                                    <div class="industry-stat-value">$22B</div>
+                                    <div class="industry-stat-label">Annual Investment</div>
+                                </div>
+                                <div class="industry-stat-card">
+                                    <div class="industry-stat-value">45+</div>
+                                    <div class="industry-stat-label">Active Projects</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services & Solutions -->
+                    <div class="industry-content-section">
+                        <h2 class="industry-content-title">Our Services & Solutions</h2>
+                        <ul class="industry-feature-list" id="industry-services">
+                            <li class="industry-feature-item">
+                                <div class="feature-icon"><i class="fas fa-cogs"></i></div>
+                                <div class="feature-content">
+                                    <h4>Equipment Supply & Maintenance</h4>
+                                    <p>Provision of drilling equipment, pipelines, valves, pumps, and comprehensive maintenance services to ensure operational efficiency and safety compliance.</p>
+                                </div>
+                            </li>
+                            <li class="industry-feature-item">
+                                <div class="feature-icon"><i class="fas fa-hard-hat"></i></div>
+                                <div class="feature-content">
+                                    <h4>Engineering & Construction</h4>
+                                    <p>Turnkey solutions for oil and gas facilities including refineries, processing plants, storage terminals, and pipeline networks with focus on safety and environmental standards.</p>
+                                </div>
+                            </li>
+                            <li class="industry-feature-item">
+                                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                                <div class="feature-content">
+                                    <h4>Consulting & Technical Services</h4>
+                                    <p>Expert consultation in reservoir management, production optimization, safety audits, environmental impact assessments, and regulatory compliance.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Opportunities -->
+                    <div class="industry-opportunities">
+                        <h2 class="industry-content-title">Growth Opportunities</h2>
+                        <div class="opportunity-list" id="industry-opportunities">
+                            <div class="opportunity-item">
+                                <h4>Enhanced Oil Recovery (EOR)</h4>
+                                <p>Investments in advanced EOR technologies to increase extraction efficiency from mature fields, with government incentives for technology adoption.</p>
+                            </div>
+                            <div class="opportunity-item">
+                                <h4>Gas Processing & Export</h4>
+                                <p>Expansion of natural gas processing facilities and LNG export capabilities to meet growing global demand for cleaner energy sources.</p>
+                            </div>
+                            <div class="opportunity-item">
+                                <h4>Digital Transformation</h4>
+                                <p>Integration of IoT, AI, and automation technologies for predictive maintenance, safety monitoring, and operational efficiency improvements.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div>
+                    <!-- Key Statistics -->
+                    <div class="industry-content-section">
+                        <h2 class="industry-content-title">Key Statistics</h2>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Production Capacity</span>
+                                <span class="font-bold text-[#DB1616]">1.2M bpd</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Reserves</span>
+                                <span class="font-bold text-[#DB1616]">5.2B barrels</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Sector Contribution to GDP</span>
+                                <span class="font-bold text-[#DB1616]">42%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Employment</span>
+                                <span class="font-bold text-[#DB1616]">85,000+</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Annual Growth</span>
+                                <span class="font-bold text-[#008000]">8.5%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Strategic Partners -->
+                    <div class="industry-partners-section">
+                        <h2 class="industry-content-title">Strategic Partners</h2>
+                        <p class="text-gray-600 mb-4">We work with leading companies in the sector</p>
+                        <div class="partners-grid">
+                            <div class="partner-logo">
+                                <i class="fas fa-building text-2xl text-[#DB1616]"></i>
+                            </div>
+                            <div class="partner-logo">
+                                <i class="fas fa-industry text-2xl text-[#008000]"></i>
+                            </div>
+                            <div class="partner-logo">
+                                <i class="fas fa-oil-can text-2xl text-[#DB1616]"></i>
+                            </div>
+                            <div class="partner-logo">
+                                <i class="fas fa-gas-pump text-2xl text-[#008000]"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact CTA -->
+                    <div class="industry-content-section">
+                        <h2 class="industry-content-title">Start Partnership</h2>
+                        <p class="text-gray-600 mb-4">Interested in exploring opportunities in this sector?</p>
+                        <a href="#contact" class="btn-b2b w-full text-center py-3">
+                            <i class="fas fa-handshake mr-2"></i> Connect With Us
+                        </a>
+                        <p class="text-sm text-gray-500 mt-3">Our industry specialists will guide you through partnership opportunities, market entry strategies, and regulatory requirements.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="industry-cta">
+                <h3>Ready to Partner in the Oil & Gas Sector?</h3>
+                <p>Join our network of successful energy sector partnerships and access exclusive opportunities in Oman's thriving oil and gas industry.</p>
+                <div class="flex gap-4 justify-center flex-wrap">
+                    <a href="#contact" class="bg-white text-[#DB1616] px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                        <i class="fas fa-comments mr-2"></i> Schedule Consultation
+                    </a>
+                    <a href="#contact" class="bg-transparent border-2 border-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-[#DB1616] transition">
+                        <i class="fas fa-download mr-2"></i> Download Industry Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10  flex items-center justify-center">
+                        <img src="./logo.png" alt="Oman Logo" class="w-20 h-">
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Oman Business Partners</h1>
+                        <p class="text-xs text-gray-600 font-medium">Strategic B2B Solutions</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#home" class="nav-link px-3 py-1.5 text-gray-700 hover:text-[#DB1616] transition font-semibold rounded-lg hover:bg-gray-50 active">Home</a>
+                    
+                    <!-- Industries Dropdown -->
+                    <div class="nav-dropdown">
+                        <a href="#industries" class="px-3 py-1.5 text-gray-700 hover:text-[#DB1616] transition font-semibold rounded-lg hover:bg-gray-50 flex items-center">
+                            Industries <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="nav-dropdown-content" style="min-width: 260px;">
+                            <!-- Checkboxes for industries as shown in screenshot -->
+                            <div class="industry-checkbox">
+                                <input type="checkbox" id="oil-gas-checkbox" data-industry="oil-gas">
+                                <label for="oil-gas-checkbox">Oil & Gas</label>
+                            </div>
+                            <div class="industry-checkbox">
+                                <input type="checkbox" id="manufacturing-checkbox" data-industry="manufacturing" checked>
+                                <label for="manufacturing-checkbox">Manufacturing</label>
+                            </div>
+                            <div class="industry-checkbox">
+                                <input type="checkbox" id="logistics-checkbox" data-industry="logistics">
+                                <label for="logistics-checkbox">Logistics</label>
+                            </div>
+                            <div class="industry-checkbox">
+                                <input type="checkbox" id="construction-checkbox" data-industry="construction">
+                                <label for="construction-checkbox">Construction</label>
+                            </div>
+                            <div class="industry-checkbox">
+                                <input type="checkbox" id="technology-checkbox" data-industry="technology">
+                                <label for="technology-checkbox">Technology</label>
+                            </div>
+                            <div class="px-4 py-3 border-t border-gray-100">
+                                <a href="#" class="text-sm text-[#DB1616] font-semibold hover:text-[#b31212] transition flex items-center" id="view-all-industries">
+                                    View All Industries <i class="fas fa-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#partnership-success" class="nav-link px-3 py-1.5 text-gray-700 hover:text-[#DB1616] transition font-semibold rounded-lg hover:bg-gray-50">Partnership Success</a>
+                    
+                    <a href="#about" class="nav-link px-3 py-1.5 text-gray-700 hover:text-[#DB1616] transition font-semibold rounded-lg hover:bg-gray-50">About</a>
+                    
+                    <!-- Services Dropdown -->
+                    <div class="nav-dropdown">
+                        <a href="#services" class="px-3 py-1.5 text-gray-700 hover:text-[#DB1616] transition font-semibold rounded-lg hover:bg-gray-50 flex items-center">
+                            Services <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <div class="nav-dropdown-content">
+                            <a href="#services" class="flex items-center"><i class="fas fa-handshake mr-2 text-[#DB1616]"></i> Strategic Partnerships</a>
+                            <a href="#services" class="flex items-center"><i class="fas fa-cogs mr-2 text-[#DB1616]"></i> Supply Chain Solutions</a>
+                            <a href="#services" class="flex items-center"><i class="fas fa-globe mr-2 text-[#DB1616]"></i> Market Expansion</a>
+                            <a href="#services" class="flex items-center"><i class="fas fa-laptop-code mr-2 text-[#DB1616]"></i> Technology Integration</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog link - removed Leadership link -->
+                    <a href="#blog" class="nav-link px-3 py-1.5 text-gray-700 hover:text-[#DB1616] transition font-semibold rounded-lg hover:bg-gray-50">Blog</a>
+                    <a href="#contact" class="nav-link px-3 py-1.5 text-gray-700 hover:text-[#DB1616] transition font-semibold rounded-lg hover:bg-gray-50">Contact</a>
+                    
+                    <!-- Auth Buttons - Initially showing Sign In/Sign Up -->
+                    <div class="flex items-center space-x-2 border-l border-gray-200 pl-3 ml-2" id="auth-buttons">
+                        <a href="#" class="btn-secondary text-sm px-3 py-1.5" id="openSignIn">Sign In</a>
+                        <a href="#" class="btn-b2b text-sm px-3 py-1.5" id="openSignUp">Sign Up</a>
+                    </div>
+                    
+                    <!-- User Menu - Initially hidden -->
+                    <div class="user-info" id="user-info">
+                        <div class="user-menu">
+                            <div class="user-avatar" id="user-avatar">
+                                JD
+                            </div>
+                            <div class="user-menu-content">
+                                <a href="#"><i class="fas fa-user mr-2 text-[#DB1616]"></i> My Profile</a>
+                                <a href="#"><i class="fas fa-briefcase mr-2 text-[#DB1616]"></i> My Business</a>
+                                <a href="#"><i class="fas fa-cog mr-2 text-[#DB1616]"></i> Settings</a>
+                                <div class="border-t border-gray-100 mt-2 pt-2">
+                                    <a href="#" id="signOutBtn"><i class="fas fa-sign-out-alt mr-2 text-[#DB1616]"></i> Sign Out</a>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="user-name" id="user-name">John Doe</span>
+                    </div>
+                </nav>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-xl text-gray-700">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu hidden lg:hidden mt-3 p-4 rounded-xl">
+                <div class="flex flex-col space-y-1">
+                    <a href="#home" class="py-2 px-3 rounded-lg hover:bg-gray-50 font-semibold text-gray-700 section-link">Home</a>
+                    
+                    <!-- Industries Mobile - Direct link to industries section -->
+                    <a href="#" class="py-2 px-3 rounded-lg hover:bg-gray-50 font-semibold text-gray-700 section-link" id="mobile-view-industries">Industries</a>
+                    
+                    <a href="#partnership-success" class="py-2 px-3 rounded-lg hover:bg-gray-50 font-semibold text-gray-700 section-link">Partnership Success</a>
+                    
+                    <a href="#about" class="py-2 px-3 rounded-lg hover:bg-gray-50 font-semibold text-gray-700 section-link">About</a>
+                    
+                    <!-- Services Mobile -->
+                    <div class="py-2 px-3">
+                        <a href="#services" class="font-semibold text-gray-700 flex justify-between items-center section-link">
+                            Services <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <div class="ml-3 mt-1 space-y-1 hidden" id="mobile-services-menu">
+                            <a href="#services" class="block py-1.5 text-gray-600 hover:text-[#DB1616] section-link">Strategic Partnerships</a>
+                            <a href="#services" class="block py-1.5 text-gray-600 hover:text-[#DB1616] section-link">Supply Chain Solutions</a>
+                            <a href="#services" class="block py-1.5 text-gray-600 hover:text-[#DB1616] section-link">Market Expansion</a>
+                            <a href="#services" class="block py-1.5 text-gray-600 hover:text-[#DB1616] section-link">Technology Integration</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Removed Leadership link -->
+                    <a href="#blog" class="py-2 px-3 rounded-lg hover:bg-gray-50 font-semibold text-gray-700 section-link">Blog</a>
+                    <a href="#contact" class="py-2 px-3 rounded-lg hover:bg-gray-50 font-semibold text-gray-700 section-link">Contact</a>
+                    
+                    <!-- Mobile Auth Buttons - Initially showing Sign In/Sign Up -->
+                    <div class="pt-3 space-y-2 border-t border-gray-200" id="mobile-auth-buttons">
+                        <a href="#" class="btn-secondary w-full text-center py-2" id="openSignInMobile">Sign In</a>
+                        <a href="#" class="btn-b2b w-full text-center py-2" id="openSignUpMobile">Sign Up</a>
+                    </div>
+                    
+                    <!-- Mobile User Menu - Initially hidden -->
+                    <div class="pt-3 space-y-2 border-t border-gray-200 hidden" id="mobile-user-info">
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <div class="user-avatar" style="width: 36px; height: 36px; font-size: 0.8rem;">JD</div>
+                            <span class="font-semibold text-gray-900" id="mobile-user-name">John Doe</span>
+                        </div>
+                        <a href="#" class="block py-2 px-3 rounded-lg hover:bg-gray-50 font-semibold text-gray-700"><i class="fas fa-user mr-2 text-[#DB1616]"></i> My Profile</a>
+                        <a href="#" class="block py-2 px-3 rounded-lg hover:bg-gray-50 font-semibold text-gray-700"><i class="fas fa-briefcase mr-2 text-[#DB1616]"></i> My Business</a>
+                        <a href="#" class="block py-2 px-3 rounded-lg hover:bg-gray-50 font-semibold text-gray-700"><i class="fas fa-cog mr-2 text-[#DB1616]"></i> Settings</a>
+                        <a href="#" class="btn-signout w-full text-center py-2" id="mobileSignOutBtn"><i class="fas fa-sign-out-alt mr-2"></i> Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sign In Page Container -->
+    <div id="signin-container" class="auth-page-container">
+        <div class="auth-container">
+            <button class="auth-close-btn" id="closeSignIn">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="container mx-auto px-4">
+                <div class="auth-card">
+                    <div class="auth-logo">
+                        <div class="auth-logo-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h1 class="auth-title">Welcome Back</h1>
+                        <p class="auth-subtitle">Sign in to your Oman Business Partners account</p>
+                    </div>
+
+                    <!-- Social Auth -->
+                    <div class="social-auth">
+                        <button class="social-btn google">
+                            <i class="fab fa-google"></i>
+                            Google
+                        </button>
+                        <button class="social-btn linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                            LinkedIn
+                        </button>
+                    </div>
+
+                    <div class="auth-divider">
+                        <span>Or continue with email</span>
+                    </div>
+
+                    <!-- Sign In Form -->
+                    <form id="signinForm">
+                        <div class="form-group">
+                            <label class="form-label" for="signin-email">Email Address</label>
+                            <input type="email" id="signin-email" class="input-b2b" placeholder="business@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="signin-password">Password</label>
+                            <div class="password-input">
+                                <input type="password" id="signin-password" class="input-b2b" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" id="toggleSigninPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="remember-me">
+                            <label for="remember-me">Remember me</label>
+                        </div>
+
+                        <button type="submit" class="btn-b2b w-full py-3 font-bold">
+                            <i class="fas fa-sign-in-alt mr-2"></i> Sign In
+                        </button>
+                    </form>
+
+                    <div class="auth-link">
+                        <a href="#forgot-password">Forgot your password?</a>
+                    </div>
+
+                    <div class="auth-link">
+                        Don't have an account? <a href="#" id="switchToSignUp">Sign up now</a>
+                    </div>
+
+                    <div class="terms-text">
+                        By signing in, you agree to our <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Page Container -->
+    <div id="signup-container" class="auth-page-container">
+        <div class="auth-container">
+            <button class="auth-close-btn" id="closeSignUp">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="container mx-auto px-4">
+                <div class="auth-card">
+                    <div class="auth-logo">
+                        <div class="auth-logo-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h1 class="auth-title">Join Oman Business Partners</h1>
+                        <p class="auth-subtitle">Create your account to access exclusive B2B solutions</p>
+                    </div>
+
+                    <!-- Sign Up Form -->
+                    <form id="signupForm">
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div class="form-group">
+                                <label class="form-label" for="signup-firstname">First Name</label>
+                                <input type="text" id="signup-firstname" class="input-b2b" placeholder="John" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="signup-lastname">Last Name</label>
+                                <input type="text" id="signup-lastname" class="input-b2b" placeholder="Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="signup-email">Business Email</label>
+                            <input type="email" id="signup-email" class="input-b2b" placeholder="business@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="signup-company">Company Name</label>
+                            <input type="text" id="signup-company" class="input-b2b" placeholder="Your Company LLC" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="signup-phone">Phone Number</label>
+                            <div class="flex">
+                                <select class="input-b2b w-20 mr-2 rounded-r-none">
+                                    <option>+968</option>
+                                    <option>+971</option>
+                                    <option>+966</option>
+                                </select>
+                                <input type="tel" id="signup-phone" class="input-b2b flex-1 rounded-l-none" placeholder="XXXX XXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div class="form-group">
+                                <label class="form-label" for="signup-industry">Industry</label>
+                                <select id="signup-industry" class="input-b2b" required>
+                                    <option value="">Select Industry</option>
+                                    <option value="manufacturing">Manufacturing</option>
+                                    <option value="logistics">Logistics</option>
+                                    <option value="construction">Construction</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="oil-gas">Oil & Gas</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="signup-position">Position</label>
+                                <input type="text" id="signup-position" class="input-b2b" placeholder="e.g., CEO, Director" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="signup-password">Password</label>
+                            <div class="password-input">
+                                <input type="password" id="signup-password" class="input-b2b" placeholder="Create a strong password" required>
+                                <button type="button" class="password-toggle" id="toggleSignupPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-1">Minimum 8 characters with uppercase, lowercase, and numbers</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="signup-confirm-password">Confirm Password</label>
+                            <div class="password-input">
+                                <input type="password" id="signup-confirm-password" class="input-b2b" placeholder="Confirm your password" required>
+                                <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms-agreement" required>
+                            <label for="terms-agreement">I agree to the <a href="#terms" class="text-[#DB1616]">Terms of Service</a> and <a href="#privacy" class="text-[#DB1616]">Privacy Policy</a></label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="newsletter">
+                            <label for="newsletter">Subscribe to our business newsletter for updates and insights</label>
+                        </div>
+
+                        <button type="submit" class="btn-b2b w-full py-3 font-bold">
+                            <i class="fas fa-user-plus mr-2"></i> Create Account
+                        </button>
+                    </form>
+
+                    <div class="auth-link">
+                        Already have an account? <a href="#" id="switchToSignIn">Sign in here</a>
+                    </div>
+
+                    <div class="terms-text">
+                        By creating an account, you acknowledge that you have read and understood our <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Sign Out Page (Hidden by default) -->
+        <section id="signout-page" class="professional-section signout-page" style="display: none;">
+            <div class="container mx-auto px-4">
+                <div class="signout-card">
+                    <div class="signout-icon">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <h2 class="signout-title">You have signed out</h2>
+                    <p class="signout-message">You have been successfully signed out of your Oman Business Partners account.</p>
+                    <p class="signout-message">Thank you for visiting. We look forward to serving you again soon.</p>
+                    <div class="mt-8 space-y-4">
+                        <a href="#home" class="btn-b2b px-8 py-3 inline-block" id="goHomeBtn">
+                            <i class="fas fa-home mr-2"></i> Return to Home
+                        </a>
+                        <a href="#" class="btn-secondary px-8 py-3 inline-block" id="signInAgainBtn">
+                            <i class="fas fa-sign-in-alt mr-2"></i> Sign In Again
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Home Section - UPDATED FOR CENTERED DESIGN -->
+        <section id="home" class="professional-section">
+            <div class="home-container animate-fadeInUp">
+                <h1 class="home-title">
+                    <span class="gradient-text">Strategic B2B Partnerships for</span><br>
+                    <span class="text-gray-900">Omani Business Growth</span>
+                </h1>
+                
+                <p class="home-subtitle">
+                    We connect Omani businesses with strategic partners, providing comprehensive B2B solutions, market access, and growth strategies tailored for Oman's dynamic economic landscape.
+                </p>
+                
+                <div class="home-buttons">
+                    <a href="#contact" class="btn-b2b py-3 px-8">
+                        <i class="fas fa-handshake mr-2"></i> Start Partnership
+                    </a>
+                    <a href="#services" class="btn-secondary py-3 px-8">
+                        <i class="fas fa-search mr-2"></i> Explore Services
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industries Section -->
+        <section id="industries" class="professional-section">
+            <div class="container mx-auto px-4">
+                <div class="section-header">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">Industries <span class="gradient-text">We Serve</span></h2>
+                    <p class="section-subtitle">Specialized B2B solutions for Oman's key economic sectors</p>
+                </div>
+                
+                <div class="card-grid mb-12">
+                    <!-- Oil & Gas Card -->
+                    <div class="industry-card card-b2b text-center p-6" data-industry="oil-gas">
+                        <div class="industry-icon">
+                            <i class="fas fa-oil-well text-2xl text-[#DB1616]"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white-900">Oil & Gas</h3>
+                        <p class="text-white-600 text-sm">Equipment & service providers</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                Learn More <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Manufacturing Card -->
+                    <div class="industry-card card-b2b text-center p-6" data-industry="manufacturing">
+                        <div class="industry-icon bg-gradient-to-br from-[#008000]/20 to-[#008000]/10">
+                            <i class="fas fa-industry text-2xl text-[#008000]"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white-900">Manufacturing</h3>
+                        <p class="text-white-600 text-sm">Industrial equipment & materials</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                Learn More <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Logistics Card -->
+                    <div class="industry-card card-b2b text-center p-6" data-industry="logistics">
+                        <div class="industry-icon bg-gradient-to-br from-white-900/20 to-white-900/10">
+                            <i class="fas fa-shipping-fast text-2xl text-white-900"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white-900">Logistics</h3>
+                        <p class="text-white-600 text-sm">Transportation & warehousing</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                Learn More <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Construction Card -->
+                    <div class="industry-card card-b2b text-center p-6" data-industry="construction">
+                        <div class="industry-icon bg-gradient-to-br from-[#DB1616]/20 to-[#DB1616]/10">
+                            <i class="fas fa-hard-hat text-2xl text-[#DB1616]"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white-900">Construction</h3>
+                        <p class="text-white-600 text-sm">Building materials & services</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                Learn More <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Technology Card -->
+                    <div class="industry-card card-b2b text-center p-6" data-industry="technology">
+                        <div class="industry-icon bg-gradient-to-br from-[#008000]/20 to-[#DB1616]/10">
+                            <i class="fas fa-laptop-code text-2xl text-[#4a00b0]"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white-900">Technology</h3>
+                        <p class="text-white-600 text-sm">IT solutions & digital services</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                Learn More <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Agriculture Card -->
+                    <div class="industry-card card-b2b text-center p-6" data-industry="agriculture">
+                        <div class="industry-icon bg-gradient-to-br from-[#008000]/20 to-[#008000]/10">
+                            <i class="fas fa-tractor text-2xl text-[#008000]"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white-900">Agriculture</h3>
+                        <p class="text-white-600 text-sm">Farming & food production</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                Learn More <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tourism Card -->
+                    <div class="industry-card card-b2b text-center p-6" data-industry="tourism">
+                        <div class="industry-icon bg-gradient-to-br from-[#DB1616]/20 to-[#008000]/10">
+                            <i class="fas fa-umbrella-beach text-2xl text-[#FF6B00]"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white-900">Tourism</h3>
+                        <p class="text-white-600 text-sm">Hospitality & travel services</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                Learn More <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Healthcare Card -->
+                    <div class="industry-card card-b2b text-center p-6" data-industry="healthcare">
+                        <div class="industry-icon bg-gradient-to-br from-[#DB1616]/20 to-[#DB1616]/10">
+                            <i class="fas fa-hospital text-2xl text-[#DB1616]"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white-900">Healthcare</h3>
+                        <p class="text-white-600 text-sm">Medical equipment & services</p>
+                        <div class="mt-4 pt-4 border-t border-gray-100">
+                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                Learn More <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+        <!-- Partnership Success Section -->
+        <section id="partnership-success" class="professional-section">
+            <div class="container mx-auto px-4">
+                <div class="section-header">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">Partnership <span class="gradient-text">Success</span></h2>
+                    <p class="section-subtitle">Our track record of driving business growth and creating value for our partners</p>
+                </div>
+                
+                <div class="partnership-stats-container animate-fadeInUp">
+                    <!-- Partnership Success Chart -->
+                    <div class="partnership-stats-image">
+                        <div class="bg-white p-8 rounded-xl shadow-lg">
+                            <h3 class="text-xl font-bold mb-6 text-center text-gray-900">Oman Business Growth 2019-2023</h3>
+                            
+                            <!-- Chart Container -->
+                            <div class="relative h-80 mb-6">
+                                <!-- Y-axis labels -->
+                                <div class="absolute left-0 top-0 bottom-0 w-12 flex flex-col justify-between text-xs text-gray-500">
+                                    <span>+100%</span>
+                                    <span>+75%</span>
+                                    <span>+50%</span>
+                                    <span>+25%</span>
+                                    <span>0%</span>
+                                    <span>-25%</span>
+                                </div>
+
+                                
+                                
+                                <!-- Chart Area -->
+                                <div class="absolute left-12 right-0 top-0 bottom-0 border-l border-b border-gray-200">
+                                    <!-- Grid lines -->
+                                    <div class="absolute left-0 right-0 top-1/4 h-px bg-gray-100"></div>
+                                    <div class="absolute left-0 right-0 top-1/2 h-px bg-gray-100"></div>
+                                    <div class="absolute left-0 right-0 top-3/4 h-px bg-gray-100"></div>
+                                    
+                                    <!-- Data points and line - Based on image data -->
+                                    <div class="absolute left-0 right-0 top-0 bottom-0 flex items-end justify-around">
+                                        <!-- 2019 - Base year -->
+                                        <div class="flex flex-col items-center" style="width: 18%">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#DB1616] to-[#FF6B6B] flex items-center justify-center mb-2 shadow-lg">
+                                                <span class="text-white font-bold text-xs">2019</span>
+                                            </div>
+                                            <div class="w-4 bg-gradient-to-t from-[#DB1616]/30 to-[#DB1616]/10 rounded-t-lg" style="height: 40%">
+                                                <div class="w-full h-full bg-gradient-to-t from-[#DB1616] to-[#FF6B6B] rounded-t-lg"></div>
+                                            </div>
+                                            <div class="mt-2 text-xs font-semibold text-gray-700">0%</div>
+                                        </div>
+                                        
+                                        <!-- 2020 - Negative growth -->
+                                        <div class="flex flex-col items-center" style="width: 18%">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#4A5568] to-[#718096] flex items-center justify-center mb-2 shadow-lg">
+                                                <span class="text-white font-bold text-xs">2020</span>
+                                            </div>
+                                            <div class="w-4 bg-gradient-to-t from-[#4A5568]/30 to-[#4A5568]/10 rounded-t-lg" style="height: 20%">
+                                                <div class="w-full h-full bg-gradient-to-t from-[#4A5568] to-[#718096] rounded-t-lg"></div>
+                                            </div>
+                                            <div class="mt-2 text-xs font-semibold text-gray-700">-25%</div>
+                                        </div>
+                                        
+                                        <!-- 2021 - Recovery -->
+                                        <div class="flex flex-col items-center" style="width: 18%">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#008000] to-[#48BB78] flex items-center justify-center mb-2 shadow-lg">
+                                                <span class="text-white font-bold text-xs">2021</span>
+                                            </div>
+                                            <div class="w-4 bg-gradient-to-t from-[#008000]/30 to-[#008000]/10 rounded-t-lg" style="height: 60%">
+                                                <div class="w-full h-full bg-gradient-to-t from-[#008000] to-[#48BB78] rounded-t-lg"></div>
+                                            </div>
+                                            <div class="mt-2 text-xs font-semibold text-gray-700">+50%</div>
+                                        </div>
+                                        
+                                        <!-- 2022 - Strong growth -->
+                                        <div class="flex flex-col items-center" style="width: 18%">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#008000] to-[#48BB78] flex items-center justify-center mb-2 shadow-lg">
+                                                <span class="text-white font-bold text-xs">2022</span>
+                                            </div>
+                                            <div class="w-4 bg-gradient-to-t from-[#008000]/30 to-[#008000]/10 rounded-t-lg" style="height: 80%">
+                                                <div class="w-full h-full bg-gradient-to-t from-[#008000] to-[#48BB78] rounded-t-lg"></div>
+                                            </div>
+                                            <div class="mt-2 text-xs font-semibold text-gray-700">+75%</div>
+                                        </div>
+                                        
+                                        <!-- 2023 - Peak growth -->
+                                        <div class="flex flex-col items-center" style="width: 18%">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#008000] to-[#48BB78] flex items-center justify-center mb-2 shadow-lg">
+                                                <span class="text-white font-bold text-xs">2023</span>
+                                            </div>
+                                            <div class="w-4 bg-gradient-to-t from-[#008000]/30 to-[#008000]/10 rounded-t-lg" style="height: 94%">
+                                                <div class="w-full h-full bg-gradient-to-t from-[#008000] to-[#48BB78] rounded-t-lg"></div>
+                                            </div>
+                                            <div class="mt-2 text-xs font-semibold text-gray-700">+94%</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Connecting line -->
+                                    <svg class="absolute left-0 right-0 top-0 bottom-0 w-full h-full" style="pointer-events: none;">
+                                        <path d="M10% 60% L26% 80% L44% 40% L62% 20% L80% 6%" 
+                                              stroke="url(#lineGradient)" 
+                                              stroke-width="3" 
+                                              fill="none" 
+                                              stroke-linecap="round" 
+                                              stroke-linejoin="round" />
+                                        <defs>
+                                            <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#DB1616" />
+                                                <stop offset="25%" stop-color="#4A5568" />
+                                                <stop offset="50%" stop-color="#008000" />
+                                                <stop offset="75%" stop-color="#008000" />
+                                                <stop offset="100%" stop-color="#008000" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                            </div>
+                            
+                            <!-- Growth Stats Table -->
+                            <div class="overflow-x-auto">
+                                <table class="w-full border-collapse">
+                                    <thead>
+                                        <tr class="bg-gray-50">
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700 border-b">Client Success</th>
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700 border-b">Avg. Growth</th>
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700 border-b">Months ROI</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="py-3 px-4 border-b text-lg font-bold text-[#DB1616]">94%</td>
+                                            <td class="py-3 px-4 border-b text-lg font-bold text-[#008000]">150%</td>
+                                            <td class="py-3 px-4 border-b text-lg font-bold text-gray-900">24</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Highlights -->
+                    <div class="stats-highlights">
+                        <div class="stat-highlight-item">
+                            <span class="stat-highlight-value growth">+94%</span>
+                            <h4 class="stat-highlight-label">Growth</h4>
+                            <p class="stat-highlight-description">Overall business growth from 2019 to 2023</p>
+                            <div class="mt-3 text-xs text-gray-500">
+                                <i class="fas fa-chart-line mr-1"></i> 5-year compound growth
+                            </div>
+                        </div>
+                        
+                        <div class="stat-highlight-item">
+                            <span class="stat-highlight-value success">94%</span>
+                            <h4 class="stat-highlight-label">Client Success</h4>
+                            <p class="stat-highlight-description">Satisfied clients achieving their business objectives</p>
+                            <div class="mt-3 text-xs text-gray-500">
+                                <i class="fas fa-user-check mr-1"></i> 500+ successful partnerships
+                            </div>
+                        </div>
+                        
+                        <div class="stat-highlight-item">
+                            <span class="stat-highlight-value avg-growth">150%</span>
+                            <h4 class="stat-highlight-label">Avg. Growth</h4>
+                            <p class="stat-highlight-description">Average growth rate for partnered businesses</p>
+                            <div class="mt-3 text-xs text-gray-500">
+                                <i class="fas fa-rocket mr-1"></i> 2x industry average
+                            </div>
+                        </div>
+                        
+                        <div class="stat-highlight-item">
+                            <span class="stat-highlight-value roi">24 Months</span>
+                            <h4 class="stat-highlight-label">ROI Timeline</h4>
+                            <p class="stat-highlight-description">Average return on investment period</p>
+                            <div class="mt-3 text-xs text-gray-500">
+                                <i class="fas fa-clock mr-1"></i> Faster than market average
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Growth Journey Description -->
+                    <div class="mt-12 w-full">
+                        <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+                            <h3 class="text-xl font-bold mb-4 text-gray-900">5-Year Growth Journey</h3>
+                            <div class="grid md:grid-cols-5 gap-4">
+                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#DB1616]/5 to-transparent">
+                                    <div class="text-lg font-bold text-[#DB1616] mb-1">2019</div>
+                                    <div class="text-sm text-gray-600">Baseline Year</div>
+                                    <div class="text-xs text-gray-500 mt-2">Market entry & foundation</div>
+                                </div>
+                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#4A5568]/5 to-transparent">
+                                    <div class="text-lg font-bold text-gray-700 mb-1">2020</div>
+                                    <div class="text-sm text-gray-600">Challenges</div>
+                                    <div class="text-xs text-gray-500 mt-2">Market adaptation & resilience</div>
+                                </div>
+                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#008000]/5 to-transparent">
+                                    <div class="text-lg font-bold text-[#008000] mb-1">2021</div>
+                                    <div class="text-sm text-gray-600">Recovery</div>
+                                    <div class="text-xs text-gray-500 mt-2">Strategic partnerships formed</div>
+                                </div>
+                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#008000]/10 to-transparent">
+                                    <div class="text-lg font-bold text-[#008000] mb-1">2022</div>
+                                    <div class="text-sm text-gray-600">Growth</div>
+                                    <div class="text-xs text-gray-500 mt-2">Market expansion & scaling</div>
+                                </div>
+                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#008000]/15 to-transparent">
+                                    <div class="text-lg font-bold text-[#008000] mb-1">2023</div>
+                                    <div class="text-sm text-gray-600">Peak Performance</div>
+                                    <div class="text-xs text-gray-500 mt-2">Market leadership established</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="professional-section">
+            <div class="container mx-auto px-4">
+                <div class="section-header">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">About <span class="gradient-text">Us</span></h2>
+                    <p class="section-subtitle">Driving Oman's economic growth through strategic business partnerships</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900">Our Mission & Vision</h3>
+                        <p class="mission-statement">
+                            Oman Business Partners is the premier B2B platform dedicated to connecting Omani businesses with strategic partners, both domestically and internationally. Founded in 2005, we have been at the forefront of facilitating business growth and economic development in Oman.
+                        </p>
+                        <p class="mission-statement mt-4">
+                            Our vision is to be the leading catalyst for business partnerships in Oman, driving sustainable growth and creating value for all stakeholders. We believe in the power of collaboration and strategic alliances to transform businesses and economies.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 mt-8">
+                            <div class="stat-item">
+                                <div class="text-2xl font-bold text-[#DB1616] mb-1">18+</div>
+                                <div class="text-sm font-semibold text-gray-600">Years of Excellence</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="text-2xl font-bold text-[#008000] mb-1">500+</div>
+                                <div class="text-sm font-semibold text-gray-600">Successful Partnerships</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="business-chart">
+                            <h3 class="text-xl font-bold mb-6 text-gray-900">Our Impact in Numbers</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="font-medium text-gray-700">Business Growth Facilitation</span>
+                                        <span class="font-bold text-[#DB1616]">94%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 94%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="font-medium text-gray-700">Client Satisfaction</span>
+                                        <span class="font-bold text-[#008000]">96%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 96%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="font-medium text-gray-700">Market Expansion Success</span>
+                                        <span class="font-bold text-[#DB1616]">88%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="font-medium text-gray-700">Partnership Sustainability</span>
+                                        <span class="font-bold text-[#008000]">92%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="professional-section">
+            <div class="container mx-auto px-4">
+                <div class="section-header">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">Our <span class="gradient-text">Services</span></h2>
+                    <p class="section-subtitle">Comprehensive business solutions designed to maximize growth and partnership opportunities</p>
+                </div>
+                
+                <div class="card-grid">
+                    <!-- Service 1 - Strategic Partnerships -->
+                    <div class="service-card card-b2b solution-card">
+                        <div class="solution-icon bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-100">
+                            <i class="fas fa-handshake text-xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white-900">Strategic Partnerships</h3>
+                        <p class="text-white-600 mb-4">Connecting Omani businesses with domestic and international partners for mutual growth and success.</p>
+                        <a href="#contact" class="text-blue-600 font-semibold hover:text-blue-800 transition flex items-center">
+                            Learn More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Service 2 - Supply Chain Solutions -->
+                    <div class="service-card card-b2b solution-card">
+                        <div class="solution-icon bg-gradient-to-br from-green-50 to-green-100 border border-green-100">
+                            <i class="fas fa-truck-loading text-xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white-900">Supply Chain Solutions</h3>
+                        <p class="text-white-600 mb-4">End-to-end supply chain optimization with advanced logistics and distribution management.</p>
+                        <a href="#contact" class="text-green-600 font-semibold hover:text-green-800 transition flex items-center">
+                            Learn More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Service 3 - Market Expansion -->
+                    <div class="service-card card-b2b solution-card">
+                        <div class="solution-icon bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-100">
+                            <i class="fas fa-chart-line text-xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white-900">Market Expansion</h3>
+                        <p class="text-white-600 mb-4">Comprehensive market analysis and strategic entry plans for domestic and international growth.</p>
+                        <a href="#contact" class="text-purple-600 font-semibold hover:text-purple-800 transition flex items-center">
+                            Learn More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Service 4 - Technology Integration -->
+                    <div class="service-card card-b2b solution-card">
+                        <div class="solution-icon bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-100">
+                            <i class="fas fa-laptop-code text-xl text-indigo-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white-900">Technology Integration</h3>
+                        <p class="text-white-600 mb-4">Digital transformation solutions to modernize and streamline business operations.</p>
+                        <a href="#contact" class="text-indigo-600 font-semibold hover:text-indigo-800 transition flex items-center">
+                            Learn More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="button-container">
+                    <a href="#contact" class="btn-b2b px-8 py-3">
+                        <i class="fas fa-comments mr-2"></i> Discuss Your Business Needs
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="professional-section">
+            <div class="container mx-auto px-4">
+                <div class="section-header">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">Business <span class="gradient-text">Insights</span></h2>
+                    <p class="section-subtitle">Latest updates, trends, and insights from Oman's business landscape</p>
+                </div>
+                
+                <div class="card-grid">
+                    <!-- Blog Post 1 -->
+                    <div class="blog-post-card card-b2b">
+                        <div class="mb-4">
+                            <span class="blog-category">Market Trends</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white-900">Oman's Manufacturing Sector Growth 2024</h3>
+                        <p class="text-white-600 mb-4 compact-text">Analysis of the manufacturing sector's growth trajectory and investment opportunities in Oman for 2024.</p>
+                        <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gradient-to-br from-[#DB1616] to-[#008000] rounded-full flex items-center justify-center mr-2">
+                                    <i class="fas fa-user text-white text-xs"></i>
+                                </div>
+                                <span class="text-sm text-white-600">Ahmed Al-Saadi</span>
+                            </div>
+                            <span class="text-sm text-white-500">Mar 15, 2024</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Post 2 -->
+                    <div class="blog-post-card card-b2b">
+                        <div class="mb-4">
+                            <span class="blog-category" style="background-color: #008000;">Supply Chain</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white-900">Digital Transformation in Omani Logistics</h3>
+                        <p class="text-white-600 mb-4 compact-text">How digital technologies are revolutionizing logistics and supply chain management in Oman.</p>
+                        <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gradient-to-br from-[#008000] to-[#DB1616] rounded-full flex items-center justify-center mr-2">
+                                    <i class="fas fa-user text-white text-xs"></i>
+                                </div>
+                                <span class="text-sm text-white-600">Sarah Al-Balushi</span>
+                            </div>
+                            <span class="text-sm text-white-500">Mar 10, 2024</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Post 3 -->
+                    <div class="blog-post-card card-b2b">
+                        <div class="mb-4">
+                            <span class="blog-category">Partnerships</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white-900">Strategic Alliances: Key to Business Growth</h3>
+                        <p class="text-white-600 mb-4 compact-text">Exploring how strategic partnerships can accelerate business growth in Oman's evolving economy.</p>
+                        <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gradient-to-br from-[#DB1616] to-gray-900 rounded-full flex items-center justify-center mr-2">
+                                    <i class="fas fa-user text-white text-xs"></i>
+                                </div>
+                                <span class="text-sm text-white-600">Khalid Al-Hinai</span>
+                            </div>
+                            <span class="text-sm text-white-500">Mar 5, 2024</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-container">
+                    <a href="#" class="btn-b2b px-8 py-3">
+                        <i class="fas fa-newspaper mr-2"></i> View All Articles
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="professional-section">
+            <div class="container mx-auto px-4">
+                <div class="section-header">
+                    <h2 class="text-3xl font-bold mb-4 text-gray-900">Start Your <span class="gradient-text">Partnership</span> Journey</h2>
+                    <p class="section-subtitle">Connect with us to explore B2B opportunities and strategic growth solutions</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Contact Information -->
+                    <div class="card-b2b">
+                        <h3 class="text-xl font-bold mb-8 text-gray-900">Business Office</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="contact-info-item">
+                                <h4 class="font-bold text-gray-900 mb-1">Head Office</h4>
+                                <p class="text-gray-600 text-sm">Muscat, Sultanate of Oman<br>P.O. Box 789, Business District</p>
+                            </div>
+                            
+                            <div class="contact-info-item">
+                                <h4 class="font-bold text-gray-900 mb-1">Business Desk</h4>
+                                <p class="text-gray-600 text-sm">+968 2456 7890<br>+968 2456 7891 (Fax)</p>
+                            </div>
+                            
+                            <div class="contact-info-item">
+                                <h4 class="font-bold text-gray-900 mb-1">Email Contacts</h4>
+                                <p class="text-gray-600 text-sm">partnerships@omanbusinesspartners.om</p>
+                            </div>
+                            
+                            <div class="contact-info-item">
+                                <h4 class="font-bold text-gray-900 mb-1">Business Hours</h4>
+                                <p class="text-gray-600 text-sm">Sun-Thu: 7:30 AM - 6:00 PM<br>Fri-Sat: By Appointment</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Links -->
+                        <div class="mt-12">
+                            <h4 class="text-lg font-bold mb-4 text-gray-900">Business Resources</h4>
+                            <div class="space-y-2">
+                                <a href="#" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                                    <i class="fas fa-file-download text-[#DB1616] mr-2"></i>
+                                    <span class="text-gray-900 font-medium text-sm">Partnership Guide</span>
+                                </a>
+                                <a href="#" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                                    <i class="fas fa-chart-bar text-[#008000] mr-2"></i>
+                                    <span class="text-gray-900 font-medium text-sm">Industry Reports</span>
+                                </a>
+                                <a href="#" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                                    <i class="fas fa-calendar-alt text-[#DB1616] mr-2"></i>
+                                    <span class="text-gray-900 font-medium text-sm">Events Calendar</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="card-b2b lg:col-span-2">
+                        <h3 class="text-xl font-bold mb-8 text-gray-900">Partnership Inquiry Form</h3>
+                        
+                        <form id="partnershipForm" class="space-y-4">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="contact-form-group">
+                                    <label class="block text-gray-700 font-medium mb-2 text-sm">Company Name *</label>
+                                    <input type="text" class="input-b2b" placeholder="Your company name" required>
+                                </div>
+                                
+                                <div class="contact-form-group">
+                                    <label class="block text-gray-700 font-medium mb-2 text-sm">Contact Person *</label>
+                                    <input type="text" class="input-b2b" placeholder="Full name" required>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="contact-form-group">
+                                    <label class="block text-gray-700 font-medium mb-2 text-sm">Email Address *</label>
+                                    <input type="email" class="input-b2b" placeholder="business@email.com" required>
+                                </div>
+                                
+                                <div class="contact-form-group">
+                                    <label class="block text-gray-700 font-medium mb-2 text-sm">Phone Number *</label>
+                                    <div class="flex">
+                                        <select class="input-b2b w-20 mr-2 rounded-r-none text-sm">
+                                            <option>+968</option>
+                                            <option>+971</option>
+                                            <option>+966</option>
+                                        </select>
+                                        <input type="tel" class="input-b2b flex-1 rounded-l-none" placeholder="XXXX XXXX" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="contact-form-group">
+                                    <label class="block text-gray-700 font-medium mb-2 text-sm">Industry *</label>
+                                    <select class="input-b2b text-sm" required>
+                                        <option value="">Select Industry</option>
+                                        <option value="manufacturing">Manufacturing</option>
+                                        <option value="logistics">Logistics</option>
+                                        <option value="construction">Construction</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="oil-gas">Oil & Gas</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="contact-form-group">
+                                    <label class="block text-gray-700 font-medium mb-2 text-sm">Company Size *</label>
+                                    <select class="input-b2b text-sm" required>
+                                        <option value="">Select Size</option>
+                                        <option value="small">Small (1-50)</option>
+                                        <option value="medium">Medium (51-250)</option>
+                                        <option value="large">Large (251-1000)</option>
+                                        <option value="enterprise">Enterprise (1000+)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-form-group">
+                                <label class="block text-gray-700 font-medium mb-2 text-sm">Message *</label>
+                                <textarea class="input-b2b h-32" placeholder="Describe your business needs..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-b2b w-full py-3 font-bold text-sm">
+                                <i class="fas fa-paper-plane mr-2"></i> Submit Partnership Inquiry
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-10">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-[#DB1616] via-[#FFFFFF] to-[#008000] rounded-xl flex items-center justify-center">
+                            <i class="fas fa-handshake text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Oman Business Partners</h3>
+                            <p class="text-xs text-gray-300">Strategic B2B Solutions</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">A premier B2B company connecting Omani businesses with strategic partners and growth solutions.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-8 h-8 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-[#DB1616] transition">
+                            <i class="fab fa-linkedin-in text-white text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-[#008000] transition">
+                            <i class="fab fa-twitter text-white text-sm"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-white hover:text-gray-900 transition">
+                            <i class="fab fa-instagram text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-md font-bold mb-4 text-white">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-300 hover:text-[#DB1616] transition text-sm">About Us</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-[#DB1616] transition text-sm">Our Services</a></li>
+                        <li><a href="#blog" class="text-gray-300 hover:text-[#DB1616] transition text-sm">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-md font-bold mb-4 text-white">Business Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#industries" class="text-gray-300 hover:text-[#DB1616] transition text-sm">Industry Solutions</a></li>
+                        <li><a href="#join-us" class="text-gray-300 hover:text-[#DB1616] transition text-sm">Career Opportunities</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-[#DB1616] transition text-sm">Business Guides</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-md font-bold mb-4 text-white">Business Updates</h4>
+                    <p class="text-gray-300 text-sm mb-3">Subscribe for business insights and opportunities</p>
+                    <div class="flex">
+                        <input type="email" class="input-b2b rounded-r-none border-r-0 bg-gray-700 border-gray-600 text-white text-sm h-10" placeholder="Your Email">
+                        <button class="btn-b2b rounded-l-none px-4 h-10 text-sm">Subscribe</button>
+                    </div>
+                    <div class="mt-2 text-xs text-gray-400">
+                        <i class="fas fa-info-circle mr-1"></i> We respect your privacy
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-700 text-center">
+                <p class="text-gray-300 text-sm">© 2023 Oman Business Partners. All rights reserved. | Muscat, Sultanate of Oman</p>
+                <p class="text-gray-400 text-xs mt-2">Licensed by Omani Ministry of Commerce & Industry | Member of Oman Chamber of Commerce</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // State management
+        let isUserLoggedIn = false;
+        let currentUser = null;
+        
+        // Industry data for detail pages
+        const industryData = {
+            'oil-gas': {
+                title: 'Oil & Gas',
+                subtitle: 'Equipment & service providers for Oman\'s energy sector',
+                icon: 'fa-oil-well',
+                color: '#DB1616',
+                tags: ['Energy', 'Extraction', 'Refining', 'Distribution'],
+                overview: `Oil & Gas is the backbone of Oman's economy, contributing significantly to the country's GDP and export revenues. Oman has been strategically developing its energy sector with a focus on sustainable extraction and value-added processing. The sector encompasses upstream activities (exploration and production), midstream (transportation and storage), and downstream (refining and distribution). Oman's strategic location along key shipping routes makes it an important player in the global energy market.`,
+                services: [
+                    {
+                        icon: 'fa-cogs',
+                        title: 'Equipment Supply & Maintenance',
+                        description: 'Provision of drilling equipment, pipelines, valves, pumps, and comprehensive maintenance services to ensure operational efficiency and safety compliance.'
+                    },
+                    {
+                        icon: 'fa-hard-hat',
+                        title: 'Engineering & Construction',
+                        description: 'Turnkey solutions for oil and gas facilities including refineries, processing plants, storage terminals, and pipeline networks with focus on safety and environmental standards.'
+                    },
+                    {
+                        icon: 'fa-chart-line',
+                        title: 'Consulting & Technical Services',
+                        description: 'Expert consultation in reservoir management, production optimization, safety audits, environmental impact assessments, and regulatory compliance.'
+                    }
+                ],
+                opportunities: [
+                    {
+                        title: 'Enhanced Oil Recovery (EOR)',
+                        description: 'Investments in advanced EOR technologies to increase extraction efficiency from mature fields, with government incentives for technology adoption.'
+                    },
+                    {
+                        title: 'Gas Processing & Export',
+                        description: 'Expansion of natural gas processing facilities and LNG export capabilities to meet growing global demand for cleaner energy sources.'
+                    },
+                    {
+                        title: 'Digital Transformation',
+                        description: 'Integration of IoT, AI, and automation technologies for predictive maintenance, safety monitoring, and operational efficiency improvements.'
+                    }
+                ],
+                stats: {
+                    production: '1.2M bpd',
+                    reserves: '5.2B barrels',
+                    gdpContribution: '42%',
+                    employment: '85,000+',
+                    growth: '8.5%'
+                }
+            },
+            'manufacturing': {
+                title: 'Manufacturing',
+                subtitle: 'Industrial equipment & materials for Oman\'s industrial sector',
+                icon: 'fa-industry',
+                color: '#008000',
+                tags: ['Industrial', 'Production', 'Automation', 'Materials'],
+                overview: `Oman's manufacturing sector has experienced significant growth, driven by government initiatives to diversify the economy away from oil dependency. The sector includes petrochemicals, metals, construction materials, food processing, and consumer goods manufacturing. Strategic investments in industrial zones and technology adoption are transforming Oman into a regional manufacturing hub.`,
+                services: [
+                    {
+                        icon: 'fa-robot',
+                        title: 'Automation Solutions',
+                        description: 'Implementation of automated production lines, robotics, and smart manufacturing technologies to improve efficiency and reduce costs.'
+                    },
+                    {
+                        icon: 'fa-boxes',
+                        title: 'Supply Chain Management',
+                        description: 'End-to-end supply chain solutions for raw material sourcing, inventory management, and finished goods distribution.'
+                    },
+                    {
+                        icon: 'fa-certificate',
+                        title: 'Quality & Certification',
+                        description: 'Quality control systems, international standard certifications, and process optimization for global market compliance.'
+                    }
+                ],
+                opportunities: [
+                    {
+                        title: 'Industrial Park Development',
+                        description: 'Investment opportunities in developing specialized industrial parks with infrastructure and logistical advantages.'
+                    },
+                    {
+                        title: 'Export-Oriented Manufacturing',
+                        description: 'Establishment of manufacturing units targeting export markets in GCC, Africa, and Asia with preferential trade agreements.'
+                    },
+                    {
+                        title: 'Technology Integration',
+                        description: 'Adoption of Industry 4.0 technologies including IoT, AI, and big data analytics for smart manufacturing.'
+                    }
+                ],
+                stats: {
+                    production: '$15B Annual',
+                    growth: '8.2%',
+                    gdpContribution: '12%',
+                    employment: '150,000+',
+                    export: '45% of output'
+                }
+            },
+            'logistics': {
+                title: 'Logistics',
+                subtitle: 'Transportation & warehousing solutions for Oman\'s trade sector',
+                icon: 'fa-shipping-fast',
+                color: '#4A5568',
+                tags: ['Transport', 'Warehousing', 'Distribution', 'Supply Chain'],
+                overview: `Oman's strategic location at the crossroads of global trade routes positions it as a key logistics hub. With world-class ports, airports, and road networks, Oman offers efficient connectivity between East and West. The logistics sector supports Oman's economic diversification and serves as a gateway for regional trade.`,
+                services: [
+                    {
+                        icon: 'fa-ship',
+                        title: 'Port & Terminal Operations',
+                        description: 'Container handling, bulk cargo management, and port operations at major Omani ports including Sohar, Salalah, and Duqm.'
+                    },
+                    {
+                        icon: 'fa-warehouse',
+                        title: 'Warehousing & Distribution',
+                        description: 'Modern warehousing facilities, cold storage, and distribution centers strategically located across Oman and the region.'
+                    },
+                    {
+                        icon: 'fa-truck',
+                        title: 'Transportation Services',
+                        description: 'Road, rail, and multimodal transportation solutions with fleet management and tracking systems.'
+                    }
+                ],
+                opportunities: [
+                    {
+                        title: 'Free Zone Development',
+                        description: 'Investment in logistics free zones offering tax incentives and streamlined customs procedures.'
+                    },
+                    {
+                        title: 'Digital Logistics Platforms',
+                        description: 'Development of technology platforms for freight booking, tracking, and supply chain visibility.'
+                    },
+                    {
+                        title: 'Cold Chain Infrastructure',
+                        description: 'Specialized logistics for pharmaceuticals, perishable goods, and temperature-sensitive products.'
+                    }
+                ],
+                stats: {
+                    ports: '6 Major',
+                    growth: '12.5%',
+                    gdpContribution: '8%',
+                    employment: '95,000+',
+                    tradeVolume: '120M tons'
+                }
+            },
+            'construction': {
+                title: 'Construction',
+                subtitle: 'Building materials & services for Oman\'s infrastructure development',
+                icon: 'fa-hard-hat',
+                color: '#DB1616',
+                tags: ['Infrastructure', 'Building', 'Materials', 'Development'],
+                overview: `Oman's construction sector is experiencing rapid growth driven by infrastructure development, urbanization, and economic diversification projects. Major initiatives include transportation networks, residential developments, commercial complexes, and industrial facilities supporting Oman's Vision 2040.`,
+                services: [
+                    {
+                        icon: 'fa-building',
+                        title: 'Construction Management',
+                        description: 'End-to-end project management from planning and design to execution and delivery of construction projects.'
+                    },
+                    {
+                        icon: 'fa-tools',
+                        title: 'Specialized Contracting',
+                        description: 'Specialized contracting services including MEP, structural works, finishing, and fit-out for various project types.'
+                    },
+                    {
+                        icon: 'fa-truck-loading',
+                        title: 'Materials Supply',
+                        description: 'Supply of construction materials including cement, steel, aggregates, and specialized building products.'
+                    }
+                ],
+                opportunities: [
+                    {
+                        title: 'Smart City Development',
+                        description: 'Participation in smart city projects integrating sustainable technologies and digital infrastructure.'
+                    },
+                    {
+                        title: 'Affordable Housing',
+                        description: 'Development of affordable housing projects to meet growing demand from Oman\'s young population.'
+                    },
+                    {
+                        title: 'Tourism Infrastructure',
+                        description: 'Construction of hotels, resorts, and tourism facilities supporting Oman\'s growing tourism sector.'
+                    }
+                ],
+                stats: {
+                    projects: '$4.2B Annual',
+                    growth: '9.8%',
+                    gdpContribution: '7%',
+                    employment: '220,000+',
+                    housing: '50,000 units'
+                }
+            }
+        };
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Mobile dropdown toggle
+        document.querySelectorAll('.mobile-menu .py-2').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.nextElementSibling && this.nextElementSibling.classList.contains('hidden')) {
+                    e.preventDefault();
+                    const subMenu = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    if (subMenu.classList.contains('hidden')) {
+                        subMenu.classList.remove('hidden');
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    } else {
+                        subMenu.classList.add('hidden');
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    }
+                }
+            });
+        });
+        
+        // Show Industries Detail Page
+        function showIndustryDetail(industryId) {
+            // Hide all main content
+            document.querySelectorAll('main section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Hide main header
+            document.querySelector('header').style.display = 'none';
+            
+            // Show industries detail container
+            const detailContainer = document.getElementById('industries-detail-container');
+            detailContainer.style.display = 'block';
+            
+            // Update industry detail content
+            const industry = industryData[industryId];
+            if (industry) {
+                document.getElementById('industry-detail-title').textContent = industry.title;
+                document.getElementById('industry-detail-subtitle').textContent = industry.subtitle;
+                document.getElementById('industry-detail-icon').innerHTML = `<i class="fas ${industry.icon}"></i>`;
+                document.getElementById('industry-detail-icon').style.background = `linear-gradient(135deg, ${industry.color}, ${industry.color}90)`;
+                
+                // Update tags
+                const tagsContainer = document.getElementById('industry-tags');
+                tagsContainer.innerHTML = '';
+                industry.tags.forEach(tag => {
+                    const tagElement = document.createElement('span');
+                    tagElement.className = 'industry-tag';
+                    tagElement.textContent = tag;
+                    tagsContainer.appendChild(tagElement);
+                });
+                
+                // Update overview
+                document.getElementById('industry-overview').innerHTML = `
+                    <p>${industry.overview}</p>
+                    <div class="industry-stats-grid">
+                        <div class="industry-stat-card">
+                            <div class="industry-stat-value">${industry.stats.growth}</div>
+                            <div class="industry-stat-label">Annual Growth</div>
+                        </div>
+                        <div class="industry-stat-card">
+                            <div class="industry-stat-value">${industry.stats.gdpContribution}</div>
+                            <div class="industry-stat-label">GDP Contribution</div>
+                        </div>
+                        <div class="industry-stat-card">
+                            <div class="industry-stat-value">${industry.stats.employment}</div>
+                            <div class="industry-stat-label">Employment</div>
+                        </div>
+                    </div>
+                `;
+                
+                // Update services
+                const servicesContainer = document.getElementById('industry-services');
+                servicesContainer.innerHTML = '';
+                industry.services.forEach(service => {
+                    const serviceItem = document.createElement('li');
+                    serviceItem.className = 'industry-feature-item';
+                    serviceItem.innerHTML = `
+                        <div class="feature-icon"><i class="fas ${service.icon}"></i></div>
+                        <div class="feature-content">
+                            <h4>${service.title}</h4>
+                            <p>${service.description}</p>
+                        </div>
+                    `;
+                    servicesContainer.appendChild(serviceItem);
+                });
+                
+                // Update opportunities
+                const opportunitiesContainer = document.getElementById('industry-opportunities');
+                opportunitiesContainer.innerHTML = '';
+                industry.opportunities.forEach(opportunity => {
+                    const opportunityItem = document.createElement('div');
+                    opportunityItem.className = 'opportunity-item';
+                    opportunityItem.innerHTML = `
+                        <h4>${opportunity.title}</h4>
+                        <p>${opportunity.description}</p>
+                    `;
+                    opportunitiesContainer.appendChild(opportunityItem);
+                });
+            }
+            
+            // Scroll to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+            
+            // Close auth pages if open
+            hideAllAuthPages();
+        }
+        
+        // Back to industries
+        document.getElementById('backToIndustries').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Show main header
+            document.querySelector('header').style.display = 'block';
+            
+            // Hide industries detail container
+            document.getElementById('industries-detail-container').style.display = 'none';
+            
+            // Show all main sections
+            document.querySelectorAll('main section').forEach(section => {
+                section.style.display = 'block';
+            });
+            
+            // Show industries section
+            showPage('industries');
+        });
+        
+        // Industry card click handlers
+        document.querySelectorAll('.industry-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const industryId = this.getAttribute('data-industry');
+                showIndustryDetail(industryId);
+            });
+        });
+        
+        // View all industries link
+        document.getElementById('view-all-industries').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('industries');
+        });
+        
+        // Mobile view industries link
+        document.getElementById('mobile-view-industries').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('industries');
+            document.getElementById('mobile-menu').classList.add('hidden');
+        });
+        
+        // Auth Page Management
+        function showAuthPage(pageId) {
+            // Hide all auth pages
+            document.querySelectorAll('.auth-page-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            
+            // Show the selected auth page
+            const container = document.getElementById(`${pageId}-container`);
+            if (container) {
+                container.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+        }
+        
+        function hideAllAuthPages() {
+            // Hide all auth pages
+            document.querySelectorAll('.auth-page-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+        
+        // Open Sign In
+        document.getElementById('openSignIn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAuthPage('signin');
+        });
+        
+        document.getElementById('openSignInMobile').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAuthPage('signin');
+            document.getElementById('mobile-menu').classList.add('hidden');
+        });
+        
+        // Open Sign Up
+        document.getElementById('openSignUp').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAuthPage('signup');
+        });
+        
+        document.getElementById('openSignUpMobile').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAuthPage('signup');
+            document.getElementById('mobile-menu').classList.add('hidden');
+        });
+        
+        // Close buttons
+        document.getElementById('closeSignIn').addEventListener('click', function() {
+            hideAllAuthPages();
+        });
+        
+        document.getElementById('closeSignUp').addEventListener('click', function() {
+            hideAllAuthPages();
+        });
+        
+        // Switch between sign in and sign up
+        document.getElementById('switchToSignUp').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAuthPage('signup');
+        });
+        
+        document.getElementById('switchToSignIn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAuthPage('signin');
+        });
+        
+        // Close auth pages when clicking outside
+        document.querySelectorAll('.auth-container').forEach(container => {
+            container.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    hideAllAuthPages();
+                }
+            });
+        });
+        
+        // Page Navigation System for main sections
+        function showPage(pageId) {
+            // Show main header
+            document.querySelector('header').style.display = 'block';
+            
+            // Hide industries detail container
+            document.getElementById('industries-detail-container').style.display = 'none';
+            
+            // Check if it's a main section
+            if (['home', 'industries', 'partnership-success', 'about', 'services', 'blog', 'contact'].includes(pageId)) {
+                // Hide sign out page
+                document.getElementById('signout-page').style.display = 'none';
+                
+                // Show all main sections
+                document.querySelectorAll('main section').forEach(section => {
+                    if (section.id !== 'signout-page') {
+                        section.style.display = 'block';
+                    }
+                });
+                
+                // Scroll to the section
+                const element = document.getElementById(pageId);
+                if (element) {
+                    window.scrollTo({
+                        top: element.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                // Update active nav link
+                updateActiveNavLink(pageId);
+                
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                
+                // Close auth pages if open
+                hideAllAuthPages();
+            }
+        }
+        
+        // Show sign out page
+        function showSignOutPage() {
+            // Hide all main sections
+            document.querySelectorAll('main section').forEach(section => {
+                if (section.id !== 'signout-page') {
+                    section.style.display = 'none';
+                }
+            });
+            
+            // Hide industries detail container
+            document.getElementById('industries-detail-container').style.display = 'none';
+            
+            // Show main header
+            document.querySelector('header').style.display = 'block';
+            
+            // Show sign out page
+            const signoutPage = document.getElementById('signout-page');
+            signoutPage.style.display = 'flex';
+            
+            // Scroll to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+            
+            // Close auth pages if open
+            hideAllAuthPages();
+        }
+        
+        // Navigation link click handlers for main sections
+        document.querySelectorAll('a[href^="#"]:not([id^="open"]):not([id^="switch"]):not([id^="close"]):not(.auth-link a):not(#view-all-industries):not(#backToIndustries):not(.industry-card button)').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href').substring(1);
+                
+                // Show the target section
+                showPage(targetId);
+            });
+        });
+        
+        // Mobile menu section links
+        document.querySelectorAll('.mobile-menu a.section-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href') && this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    showPage(targetId);
+                }
+            });
+        });
+        
+        // Mobile dropdown menu items
+        document.querySelectorAll('#mobile-services-menu a.section-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href') && this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    showPage(targetId);
+                }
+            });
+        });
+        
+        // Update active navigation link
+        function updateActiveNavLink(pageId) {
+            document.querySelectorAll('.nav-link, .mobile-menu a.section-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${pageId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Update UI based on login state
+        function updateUIForLoginState(isLoggedIn, userData = null) {
+            isUserLoggedIn = isLoggedIn;
+            currentUser = userData;
+            
+            const authButtons = document.getElementById('auth-buttons');
+            const userInfo = document.getElementById('user-info');
+            const mobileAuthButtons = document.getElementById('mobile-auth-buttons');
+            const mobileUserInfo = document.getElementById('mobile-user-info');
+            
+            if (isLoggedIn) {
+                // Update user info
+                if (userData) {
+                    const firstName = userData.firstName || 'John';
+                    const lastName = userData.lastName || 'Doe';
+                    const company = userData.company || '';
+                    
+                    document.getElementById('user-name').textContent = `${firstName} ${lastName}`;
+                    document.getElementById('mobile-user-name').textContent = `${firstName} ${lastName}`;
+                    
+                    // Set avatar initials
+                    const avatar = document.getElementById('user-avatar');
+                    avatar.textContent = `${firstName.charAt(0)}${lastName.charAt(0)}`;
+                    
+                    // Set mobile avatar
+                    const mobileAvatar = mobileUserInfo.querySelector('.user-avatar');
+                    if (mobileAvatar) {
+                        mobileAvatar.textContent = `${firstName.charAt(0)}${lastName.charAt(0)}`;
+                    }
+                }
+                
+                // Show user menu, hide auth buttons
+                if (authButtons) authButtons.style.display = 'none';
+                if (userInfo) userInfo.classList.add('active');
+                if (mobileAuthButtons) mobileAuthButtons.style.display = 'none';
+                if (mobileUserInfo) mobileUserInfo.classList.remove('hidden');
+            } else {
+                // Show auth buttons, hide user menu
+                if (authButtons) authButtons.style.display = 'flex';
+                if (userInfo) userInfo.classList.remove('active');
+                if (mobileAuthButtons) mobileAuthButtons.style.display = 'block';
+                if (mobileUserInfo) mobileUserInfo.classList.add('hidden');
+            }
+        }
+        
+        // Sign In form submission
+        document.getElementById('signinForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const email = document.getElementById('signin-email');
+            const password = document.getElementById('signin-password');
+            let valid = true;
+            
+            // Reset previous error states
+            email.style.borderColor = '#e2e8f0';
+            password.style.borderColor = '#e2e8f0';
+            
+            // Validate email
+            if (!email.value.trim() || !isValidEmail(email.value)) {
+                valid = false;
+                email.style.borderColor = '#f56565';
+            }
+            
+            // Validate password
+            if (!password.value.trim()) {
+                valid = false;
+                password.style.borderColor = '#f56565';
+            }
+            
+            if (valid) {
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Signing In...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Extract user info from email (for demo purposes)
+                    const emailValue = email.value;
+                    const nameFromEmail = emailValue.split('@')[0].split('.');
+                    const firstName = nameFromEmail[0] || 'John';
+                    const lastName = nameFromEmail[1] || 'Doe';
+                    
+                    const userData = {
+                        firstName: firstName.charAt(0).toUpperCase() + firstName.slice(1),
+                        lastName: lastName.charAt(0).toUpperCase() + lastName.slice(1),
+                        email: emailValue,
+                        company: email.value.includes('@') ? email.value.split('@')[1].split('.')[0] : 'Company'
+                    };
+                    
+                    // Update UI for logged in state
+                    updateUIForLoginState(true, userData);
+                    
+                    alert('Sign in successful! Welcome back to Oman Business Partners.');
+                    form.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Close auth modal after successful sign in
+                    hideAllAuthPages();
+                    
+                    // Show home page
+                    showPage('home');
+                }, 1500);
+            } else {
+                alert('Please fill in all required fields correctly.');
+            }
+        });
+        
+        // Sign Up form submission
+        document.getElementById('signupForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const inputs = form.querySelectorAll('input[required], select[required]');
+            const password = document.getElementById('signup-password');
+            const confirmPassword = document.getElementById('signup-confirm-password');
+            let valid = true;
+            
+            // Reset previous error states
+            inputs.forEach(input => {
+                input.style.borderColor = '#e2e8f0';
+            });
+            
+            // Validate all required fields
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    valid = false;
+                    input.style.borderColor = '#f56565';
+                }
+            });
+            
+            // Validate email
+            const email = document.getElementById('signup-email');
+            if (email.value && !isValidEmail(email.value)) {
+                valid = false;
+                email.style.borderColor = '#f56565';
+            }
+            
+            // Validate password strength
+            if (password.value && !isValidPassword(password.value)) {
+                valid = false;
+                password.style.borderColor = '#f56565';
+                alert('Password must be at least 8 characters with uppercase, lowercase, and numbers.');
+            }
+            
+            // Validate password match
+            if (password.value !== confirmPassword.value) {
+                valid = false;
+                confirmPassword.style.borderColor = '#f56565';
+                alert('Passwords do not match.');
+            }
+            
+            if (valid) {
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Creating Account...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    const userData = {
+                        firstName: document.getElementById('signup-firstname').value,
+                        lastName: document.getElementById('signup-lastname').value,
+                        email: document.getElementById('signup-email').value,
+                        company: document.getElementById('signup-company').value,
+                        industry: document.getElementById('signup-industry').value,
+                        position: document.getElementById('signup-position').value
+                    };
+                    
+                    // Update UI for logged in state
+                    updateUIForLoginState(true, userData);
+                    
+                    alert('Account created successfully! Welcome to Oman Business Partners.');
+                    form.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Close auth modal after successful sign up
+                    hideAllAuthPages();
+                    
+                    // Show home page
+                    showPage('home');
+                }, 1500);
+            } else {
+                alert('Please fill in all required fields correctly.');
+            }
+        });
+        
+        // Sign Out functionality
+        function signOut() {
+            // Update UI for logged out state
+            updateUIForLoginState(false, null);
+            
+            // Show sign out page
+            showSignOutPage();
+            
+            // Show confirmation message
+            setTimeout(() => {
+                alert('You have been successfully signed out.');
+            }, 300);
+        }
+        
+        // Sign out button click
+        document.getElementById('signOutBtn')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            signOut();
+        });
+        
+        // Mobile sign out button click
+        document.getElementById('mobileSignOutBtn')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            signOut();
+        });
+        
+        // Return to home from sign out page
+        document.getElementById('goHomeBtn')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('home');
+        });
+        
+        // Sign in again from sign out page
+        document.getElementById('signInAgainBtn')?.addEventListener('click', function(e) {
+            e.preventDefault();
+            showAuthPage('signin');
+            // Hide sign out page
+            document.getElementById('signout-page').style.display = 'none';
+        });
+        
+        // Partnership form submission
+        document.getElementById('partnershipForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Form validation
+            const form = e.target;
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            let valid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    valid = false;
+                    input.style.borderColor = '#f56565';
+                } else {
+                    input.style.borderColor = '#e2e8f0';
+                }
+            });
+            
+            if (valid) {
+                // Show success message
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Processing...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('Thank you for your partnership inquiry! Our business development team will contact you within 24 hours.');
+                    form.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 1500);
+            } else {
+                alert('Please fill in all required fields marked with *.');
+            }
+        });
+        
+        // Password toggle functionality
+        function setupPasswordToggle(toggleBtnId, passwordFieldId) {
+            const toggleBtn = document.getElementById(toggleBtnId);
+            const passwordField = document.getElementById(passwordFieldId);
+            
+            if (toggleBtn && passwordField) {
+                toggleBtn.addEventListener('click', function() {
+                    const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordField.setAttribute('type', type);
+                    this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+                });
+            }
+        }
+        
+        // Setup password toggles
+        setupPasswordToggle('toggleSigninPassword', 'signin-password');
+        setupPasswordToggle('toggleSignupPassword', 'signup-password');
+        setupPasswordToggle('toggleConfirmPassword', 'signup-confirm-password');
+        
+        // Social auth buttons
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const provider = this.classList.contains('google') ? 'Google' : 'LinkedIn';
+                alert(`Sign in with ${provider} is coming soon!`);
+            });
+        });
+        
+        // Star rating functionality for feedback
+        document.querySelectorAll('.feedback-rating-star').forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = this.getAttribute('data-rating');
+                document.getElementById('rating-value').value = rating;
+                
+                // Update star display
+                document.querySelectorAll('.feedback-rating-star').forEach(s => {
+                    if (s.getAttribute('data-rating') <= rating) {
+                        s.classList.add('active');
+                        s.classList.remove('text-gray-300');
+                    } else {
+                        s.classList.remove('active');
+                        s.classList.add('text-gray-300');
+                    }
+                });
+            });
+        });
+        
+        // Feedback scale functionality
+        document.querySelectorAll('.feedback-scale-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                document.querySelectorAll('.feedback-scale-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+            });
+        });
+        
+        // Helper functions
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function isValidPassword(password) {
+            // Minimum 8 characters, at least one uppercase, one lowercase, one number
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
+            return passwordRegex.test(password);
+        }
+        
+        // Active navigation link on scroll
+        const sections = document.querySelectorAll('section.professional-section');
+        const navLinks = document.querySelectorAll('.nav-link, .mobile-menu a.section-link');
+        
+        function updateActiveNavLinkOnScroll() {
+            let current = '';
+            const scrollPosition = window.pageYOffset + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveNavLinkOnScroll);
+        
+        // Animate elements on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeInUp');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        // Observe elements for animation
+        document.querySelectorAll('.card-b2b, .testimonial-card, .blog-post-card').forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Animated counter for stats
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target + "+";
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start) + "+";
+                }
+            }, 16);
+        }
+        
+        // Initialize counters when in view
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.textContent);
+                        animateCounter(counter, target, 1500);
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        // Observe stats section
+        const statsSection = document.getElementById('home');
+        if (statsSection) {
+            counterObserver.observe(statsSection);
+        }
+        
+        // Loading bar animation
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loadingBar').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingBar').style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-xl', 'bg-white/95', 'backdrop-blur-sm');
+            } else {
+                header.classList.remove('shadow-xl', 'bg-white/95', 'backdrop-blur-sm');
+            }
+        });
+        
+        // Initialize - All sections visible by default, user logged out by default
+        updateUIForLoginState(false);
+        updateActiveNavLink('home');
+        
+        // Close auth pages with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hideAllAuthPages();
+            }
+        });
+        
+        // Handle industry checkboxes in navigation
+        document.querySelectorAll('.industry-checkbox input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const industryName = this.nextElementSibling.textContent;
+                const industryId = this.getAttribute('data-industry');
+                const isChecked = this.checked;
+                
+                if (isChecked) {
+                    console.log(`Selected industry: ${industryName}`);
+                    // You can add additional logic here to filter content based on selected industries
+                } else {
+                    console.log(`Deselected industry: ${industryName}`);
+                }
+            });
+        });
+        
+        // Handle clicking on the main "Industries" link in dropdown
+        document.querySelector('a[href="#industries"].nav-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage('industries');
+        });
+    </script>
+</body>
+</html>
