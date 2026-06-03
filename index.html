@@ -172,6 +172,392 @@
             box-shadow: 0 12px 20px rgba(219, 22, 22, 0.08);
         }
 
+        /* Product Card Styles */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            height: 100%;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(219, 22, 22, 0.15);
+            border-color: var(--oman-red);
+        }
+
+        .product-card:hover .product-image::before {
+            opacity: 1;
+        }
+
+        .product-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.3));
+        }
+
+        .product-image::before {
+            content: '\f06e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2rem;
+            z-index: 3;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--oman-red);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--oman-green);
+            font-size: 1.1rem;
+        }
+
+        .product-rating {
+            color: #fbbf24;
+            font-size: 0.8rem;
+        }
+
+        .product-cta {
+            display: inline-block;
+            background: var(--oman-red);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .product-cta:hover {
+            background: #b31212;
+            transform: translateY(-2px);
+        }
+
+        /* Product Detail Modal */
+        .product-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .product-modal.active {
+            display: flex;
+        }
+
+        .product-modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .product-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: var(--oman-red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-modal-close:hover {
+            transform: rotate(90deg);
+            background: #b31212;
+        }
+
+        .product-modal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .product-modal-image {
+            height: 100%;
+            min-height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-radius: 16px 0 0 16px;
+        }
+
+        .product-modal-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(219, 22, 22, 0.2), rgba(0, 128, 0, 0.2));
+            border-radius: 16px 0 0 16px;
+        }
+
+        .product-modal-details {
+            padding: 40px;
+        }
+
+        .product-modal-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--oman-red);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .product-modal-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .product-modal-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--oman-green);
+            margin-bottom: 20px;
+        }
+
+        .product-modal-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .product-modal-stars {
+            color: #fbbf24;
+            font-size: 1rem;
+        }
+
+        .product-modal-reviews {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .product-modal-description {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .product-modal-features {
+            margin-bottom: 30px;
+        }
+
+        .product-modal-features h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .product-modal-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-modal-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--text-gray);
+        }
+
+        .product-modal-features li i {
+            color: var(--oman-green);
+            font-size: 0.9rem;
+        }
+
+        .product-modal-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .product-modal-spec-item {
+            text-align: center;
+        }
+
+        .product-modal-spec-label {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            margin-bottom: 5px;
+        }
+
+        .product-modal-spec-value {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .product-modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .product-modal-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .product-modal-btn-primary {
+            background: var(--oman-red);
+            color: white;
+        }
+
+        .product-modal-btn-primary:hover {
+            background: #b31212;
+            transform: translateY(-2px);
+        }
+
+        .product-modal-btn-secondary {
+            background: transparent;
+            border: 2px solid var(--oman-red);
+            color: var(--oman-red);
+        }
+
+        .product-modal-btn-secondary:hover {
+            background: var(--oman-red);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .product-modal-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-modal-image {
+                min-height: 250px;
+                border-radius: 16px 16px 0 0;
+            }
+            
+            .product-modal-image::after {
+                border-radius: 16px 16px 0 0;
+            }
+            
+            .product-modal-details {
+                padding: 30px 20px;
+            }
+            
+            .product-modal-title {
+                font-size: 1.5rem;
+            }
+        }
+
         /* Animations */
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
@@ -189,6 +575,16 @@
 
         .animate-fadeInUp {
             animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 2s ease-in-out infinite;
         }
 
         /* Mobile Menu */
@@ -906,12 +1302,6 @@
             animation: pulse 2s infinite;
         }
 
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-
         .signout-icon i {
             font-size: 3rem;
             color: white;
@@ -1025,6 +1415,7 @@
             position: relative;
             overflow: hidden;
             cursor: pointer;
+            padding: 0 !important;
         }
 
         .industry-card::before {
@@ -1037,6 +1428,7 @@
             background: var(--oman-red);
             transform: translateY(-100%);
             transition: transform 0.3s ease;
+            z-index: 2;
         }
 
         .industry-card:hover::before {
@@ -1048,7 +1440,40 @@
             transform: translateY(-5px);
         }
 
-        /* Partnership Success Section Styles */
+        .industry-card .card-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .industry-card:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        .industry-card-content {
+            padding: 24px;
+            position: relative;
+            background: white;
+        }
+
+        .industry-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            margin: -55px auto 20px;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--oman-red), var(--oman-green));
+            color: white;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 8px 20px rgba(219, 22, 22, 0.2);
+        }
+
+        /* Partnership Success Section Styles - UPDATED WITH LIVE TRENDS */
         #partnership-success {
             background: linear-gradient(135deg, #f8fafc, #e2e8f0);
             position: relative;
@@ -1104,11 +1529,30 @@
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
             border: 1px solid #e2e8f0;
             transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
 
         .stat-highlight-item:hover {
             transform: translateY(-10px);
             border-color: var(--oman-red);
+        }
+
+        .stat-highlight-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--oman-red), var(--oman-green));
+            animation: slide 3s ease-in-out infinite;
+        }
+
+        @keyframes slide {
+            0% { left: -100%; }
+            50% { left: 0; }
+            100% { left: 100%; }
         }
 
         .stat-highlight-value {
@@ -1153,6 +1597,32 @@
             font-size: 0.9rem;
             color: var(--text-gray);
             line-height: 1.4;
+        }
+
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 16px;
+            margin-left: 8px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .trend-up {
+            background: rgba(0, 128, 0, 0.1);
+            color: var(--oman-green);
+        }
+
+        .trend-down {
+            background: rgba(219, 22, 22, 0.1);
+            color: var(--oman-red);
+        }
+
+        .trend-stable {
+            background: rgba(74, 85, 104, 0.1);
+            color: #4a5568;
         }
 
         /* About Section Styles */
@@ -1759,11 +2229,33 @@
         .industry-detail-header {
             text-align: center;
             margin-bottom: 40px;
-            padding: 40px;
+            padding: 60px 40px;
             background: white;
             border-radius: 16px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
             border-top: 5px solid var(--oman-red);
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .industry-detail-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            z-index: -1;
+        }
+
+        .industry-detail-header > * {
+            position: relative;
+            z-index: 2;
         }
 
         .industry-detail-icon {
@@ -1777,6 +2269,7 @@
             margin: 0 auto 20px;
             font-size: 2.5rem;
             color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
 
         .industry-detail-title {
@@ -1981,6 +2474,14 @@
             opacity: 0.9;
         }
 
+        /* Products Grid for Industry Detail */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+
         /* Oman Flag Watermark - NEW STYLES */
         .flag-watermark {
             position: fixed;
@@ -2060,13 +2561,78 @@
             pointer-events: none;
         }
     </style>
-</head>
+</head>  
 <body class="oman-flag-bg">
     <!-- Loading Bar -->
     <div class="loading-bar" id="loadingBar"></div>
 
-    <!-- Oman Flag Watermark -->
-    <div class="flag-watermark"></div>
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="product-modal">
+        <div class="product-modal-content">
+            <button class="product-modal-close" id="closeProductModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="product-modal-grid">
+                <div class="product-modal-image" id="modalProductImage"></div>
+                <div class="product-modal-details">
+                    <span class="product-modal-badge" id="modalProductBadge">Premium</span>
+                    <h2 class="product-modal-title" id="modalProductTitle">Product Name</h2>
+                    <div class="product-modal-price" id="modalProductPrice">OMR 0</div>
+                    <div class="product-modal-rating">
+                        <div class="product-modal-stars" id="modalProductStars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="product-modal-reviews" id="modalProductRating">4.8 (128 reviews)</span>
+                    </div>
+                    <div class="product-modal-description" id="modalProductDescription">
+                        Detailed product description goes here.
+                    </div>
+                    
+                    <div class="product-modal-features">
+                        <h4>Key Features</h4>
+                        <ul id="modalProductFeatures">
+                            <li><i class="fas fa-check-circle"></i> High durability with industrial-grade materials</li>
+                            <li><i class="fas fa-check-circle"></i> Energy efficient operation</li>
+                            <li><i class="fas fa-check-circle"></i> Advanced safety certifications</li>
+                            <li><i class="fas fa-check-circle"></i> 24/7 technical support</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-modal-specs" id="modalProductSpecs">
+                        <div class="product-modal-spec-item">
+                            <div class="product-modal-spec-label">Warranty</div>
+                            <div class="product-modal-spec-value">5 Years</div>
+                        </div>
+                        <div class="product-modal-spec-item">
+                            <div class="product-modal-spec-label">Delivery</div>
+                            <div class="product-modal-spec-value">14-21 Days</div>
+                        </div>
+                        <div class="product-modal-spec-item">
+                            <div class="product-modal-spec-label">Min. Order</div>
+                            <div class="product-modal-spec-value">1 Unit</div>
+                        </div>
+                        <div class="product-modal-spec-item">
+                            <div class="product-modal-spec-label">Certification</div>
+                            <div class="product-modal-spec-value">ISO 9001</div>
+                        </div>
+                    </div>
+
+                    <div class="product-modal-actions">
+                        <a href="#contact" class="product-modal-btn product-modal-btn-primary" id="modalProductInquiry">
+                            <i class="fas fa-paper-plane mr-2"></i> Request Quote
+                        </a>
+                        <a href="#" class="product-modal-btn product-modal-btn-secondary" id="modalProductDownload">
+                            <i class="fas fa-download mr-2"></i> Brochure
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Industries Detail Page Container (Hidden by default) -->
     <div id="industries-detail-container" class="industry-detail-page" style="display: none;">
@@ -2098,24 +2664,31 @@
                     <div class="industry-content-section">
                         <h2 class="industry-content-title">Industry Overview</h2>
                         <div id="industry-overview">
-                            <p>Oil & Gas is the backbone of Oman's economy, contributing significantly to the country's GDP and export revenues. Oman has been strategically developing its energy sector with a focus on sustainable extraction and value-added processing.</p>
-                            
-                            <p>The sector encompasses upstream activities (exploration and production), midstream (transportation and storage), and downstream (refining and distribution). Oman's strategic location along key shipping routes makes it an important player in the global energy market.</p>
+                            <p>Oil & Gas is the backbone of Oman's economy, contributing significantly to the country's GDP and export revenues. Oman has been strategically developing its energy sector with a focus on sustainable extraction and value-added processing. The sector encompasses upstream activities (exploration and production), midstream (transportation and storage), and downstream (refining and distribution). Oman's strategic location along key shipping routes makes it an important player in the global energy market.</p>
                             
                             <div class="industry-stats-grid">
                                 <div class="industry-stat-card">
-                                    <div class="industry-stat-value">68%</div>
-                                    <div class="industry-stat-label">Of Government Revenue</div>
+                                    <div class="industry-stat-value">8.5%</div>
+                                    <div class="industry-stat-label">Annual Growth</div>
                                 </div>
                                 <div class="industry-stat-card">
-                                    <div class="industry-stat-value">$22B</div>
-                                    <div class="industry-stat-label">Annual Investment</div>
+                                    <div class="industry-stat-value">42%</div>
+                                    <div class="industry-stat-label">GDP Contribution</div>
                                 </div>
                                 <div class="industry-stat-card">
-                                    <div class="industry-stat-value">45+</div>
-                                    <div class="industry-stat-label">Active Projects</div>
+                                    <div class="industry-stat-value">85,000+</div>
+                                    <div class="industry-stat-label">Employment</div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Section with Images -->
+                    <div class="industry-content-section">
+                        <h2 class="industry-content-title">Featured Products & Equipment</h2>
+                        <p class="text-gray-600 mb-4">Click on any product to view detailed specifications and information</p>
+                        <div class="products-grid" id="industry-products">
+                            <!-- Products will be dynamically inserted here -->
                         </div>
                     </div>
 
@@ -2202,16 +2775,16 @@
                         <p class="text-gray-600 mb-4">We work with leading companies in the sector</p>
                         <div class="partners-grid">
                             <div class="partner-logo">
-                                <i class="fas fa-building text-2xl text-[#DB1616]"></i>
+                                <img src="c:\Users\divya\OneDrive\Exmp code\Oman Temp\Image\building.jpg" alt="Oil & Gas Industry" class="w-244px h-156px">
                             </div>
                             <div class="partner-logo">
-                                <i class="fas fa-industry text-2xl text-[#008000]"></i>
+                                <img src="c:\Users\divya\OneDrive\Exmp code\Oman Temp\Image\industrial.jpg" alt="Oil & Gas Industry" class="w-244px h-156px">
                             </div>
                             <div class="partner-logo">
-                                <i class="fas fa-oil-can text-2xl text-[#DB1616]"></i>
+                                <img src="c:\Users\divya\OneDrive\Exmp code\Oman Temp\Image\oil.jpg" alt="Oil & Gas Industry" class="w-244px h-156px">
                             </div>
                             <div class="partner-logo">
-                                <i class="fas fa-gas-pump text-2xl text-[#008000]"></i>
+                                <img src="c:\Users\divya\OneDrive\Exmp code\Oman Temp\Image\gas.jpg" alt="Oil & Gas Industry" class="w-244px h-156px">
                             </div>
                         </div>
                     </div>
@@ -2244,13 +2817,135 @@
         </div>
     </div>
 
+    <!-- All Articles Page (Hidden by default) -->
+    <div id="all-articles-page" class="professional-section" style="display: none; padding: 40px 0;">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">All <span class="gradient-text">Articles</span></h1>
+                <a href="#" class="btn-secondary px-6 py-2" id="backToBlog">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Blog
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <div class="blog-post-card card-b2b">
+                    <div class="mb-4">
+                        <span class="blog-category">Market Trends</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white-900">Oman's Manufacturing Sector Growth 2024</h3>
+                    <p class="text-white-600 mb-4 compact-text">Analysis of the manufacturing sector's growth trajectory and investment opportunities in Oman for 2024.</p>
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#DB1616] to-[#008000] rounded-full flex items-center justify-center mr-2">
+                                <i class="fas fa-user text-white text-xs"></i>
+                            </div>
+                            <span class="text-sm text-white-600">Ahmed Al-Saadi</span>
+                        </div>
+                        <span class="text-sm text-white-500">Mar 15, 2024</span>
+                    </div>
+                </div>
+                
+                <!-- Article 2 -->
+                <div class="blog-post-card card-b2b">
+                    <div class="mb-4">
+                        <span class="blog-category" style="background-color: #008000;">Supply Chain</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white-900">Digital Transformation in Omani Logistics</h3>
+                    <p class="text-white-600 mb-4 compact-text">How digital technologies are revolutionizing logistics and supply chain management in Oman.</p>
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#008000] to-[#DB1616] rounded-full flex items-center justify-center mr-2">
+                                <i class="fas fa-user text-white text-xs"></i>
+                            </div>
+                            <span class="text-sm text-white-600">Sarah Al-Balushi</span>
+                        </div>
+                        <span class="text-sm text-white-500">Mar 10, 2024</span>
+                    </div>
+                </div>
+                
+                <!-- Article 3 -->
+                <div class="blog-post-card card-b2b">
+                    <div class="mb-4">
+                        <span class="blog-category">Partnerships</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white-900">Strategic Alliances: Key to Business Growth</h3>
+                    <p class="text-white-600 mb-4 compact-text">Exploring how strategic partnerships can accelerate business growth in Oman's evolving economy.</p>
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#DB1616] to-gray-900 rounded-full flex items-center justify-center mr-2">
+                                <i class="fas fa-user text-white text-xs"></i>
+                            </div>
+                            <span class="text-sm text-white-600">Khalid Al-Hinai</span>
+                        </div>
+                        <span class="text-sm text-white-500">Mar 5, 2024</span>
+                    </div>
+                </div>
+
+                <!-- Article 4 -->
+                <div class="blog-post-card card-b2b">
+                    <div class="mb-4">
+                        <span class="blog-category" style="background-color: #4a00b0;">Technology</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white-900">AI in Omani Business Operations</h3>
+                    <p class="text-white-600 mb-4 compact-text">How artificial intelligence is transforming business processes and creating new opportunities in Oman.</p>
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#4a00b0] to-[#008000] rounded-full flex items-center justify-center mr-2">
+                                <i class="fas fa-user text-white text-xs"></i>
+                            </div>
+                            <span class="text-sm text-white-600">Fatma Al-Riyami</span>
+                        </div>
+                        <span class="text-sm text-white-500">Feb 28, 2024</span>
+                    </div>
+                </div>
+
+                <!-- Article 5 -->
+                <div class="blog-post-card card-b2b">
+                    <div class="mb-4">
+                        <span class="blog-category" style="background-color: #FF6B00;">Tourism</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white-900">Tourism Recovery and Growth</h3>
+                    <p class="text-white-600 mb-4 compact-text">Oman's tourism sector shows strong recovery with new investments and visitor growth in 2024.</p>
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#FF6B00] to-[#DB1616] rounded-full flex items-center justify-center mr-2">
+                                <i class="fas fa-user text-white text-xs"></i>
+                            </div>
+                            <span class="text-sm text-white-600">Yousuf Al-Balushi</span>
+                        </div>
+                        <span class="text-sm text-white-500">Feb 20, 2024</span>
+                    </div>
+                </div>
+
+                <!-- Article 6 -->
+                <div class="blog-post-card card-b2b">
+                    <div class="mb-4">
+                        <span class="blog-category" style="background-color: #4A5568;">Infrastructure</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white-900">Oman's Infrastructure Development</h3>
+                    <p class="text-white-600 mb-4 compact-text">Major infrastructure projects shaping Oman's future and creating business opportunities.</p>
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-[#4A5568] to-[#008000] rounded-full flex items-center justify-center mr-2">
+                                <i class="fas fa-user text-white text-xs"></i>
+                            </div>
+                            <span class="text-sm text-white-600">Hamed Al-Saidi</span>
+                        </div>
+                        <span class="text-sm text-white-500">Feb 12, 2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Navigation -->
     <header class="sticky top-0 z-50 bg-white shadow-lg">
         <div class="container mx-auto px-4 py-3">
             <div class="flex justify-between items-center">
                 <!-- Logo -->
                 <div class="flex items-center space-x-2">
-                    <div class="w-10 h-10  flex items-center justify-center">
+                    <div class="w-10 h-10 flex items-center justify-center">
                         <img src="./logo.png" alt="Oman Logo" class="w-20 h-">
                     </div>
                     <div>
@@ -2643,7 +3338,7 @@
             </div>
         </section>
 
-        <!-- Industries Section -->
+        <!-- Industries Section - UPDATED WITH SPECIFIC IMAGES -->
         <section id="industries" class="professional-section">
             <div class="container mx-auto px-4">
                 <div class="section-header">
@@ -2653,119 +3348,145 @@
                 
                 <div class="card-grid mb-12">
                     <!-- Oil & Gas Card -->
-                    <div class="industry-card card-b2b text-center p-6" data-industry="oil-gas">
-                        <div class="industry-icon">
-                            <i class="fas fa-oil-well text-2xl text-[#DB1616]"></i>
-                        </div>
-                        <h3 class="text-lg font-bold mb-2 text-white-900">Oil & Gas</h3>
-                        <p class="text-white-600 text-sm">Equipment & service providers</p>
-                        <div class="mt-4 pt-4 border-t border-gray-100">
-                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
-                                Learn More <i class="fas fa-arrow-right ml-1"></i>
-                            </button>
+                    <div class="industry-card card-b2b" data-industry="oil-gas">
+                        <img src="c:\Users\divya\OneDrive\Exmp code\Oman Temp\Image\oil gas.jpg" alt="Oil & Gas Industry" class="card-image">
+                        <div class="industry-card-content">
+                            <div class="industry-icon">
+                                <i class="fas fa-oil-well"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-gray-900">Oil & Gas</h3>
+                            <p class="text-gray-600 text-sm">Equipment & service providers for Oman's energy sector</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                     
                     <!-- Manufacturing Card -->
-                    <div class="industry-card card-b2b text-center p-6" data-industry="manufacturing">
-                        <div class="industry-icon bg-gradient-to-br from-[#008000]/20 to-[#008000]/10">
-                            <i class="fas fa-industry text-2xl text-[#008000]"></i>
-                        </div>
-                        <h3 class="text-lg font-bold mb-2 text-white-900">Manufacturing</h3>
-                        <p class="text-white-600 text-sm">Industrial equipment & materials</p>
-                        <div class="mt-4 pt-4 border-t border-gray-100">
-                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
-                                Learn More <i class="fas fa-arrow-right ml-1"></i>
-                            </button>
+                    <div class="industry-card card-b2b" data-industry="manufacturing">
+                        <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Manufacturing Industry" class="card-image">
+                        <div class="industry-card-content">
+                            <div class="industry-icon">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-gray-900">Manufacturing</h3>
+                            <p class="text-gray-600 text-sm">Industrial equipment & materials</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                     
                     <!-- Logistics Card -->
-                    <div class="industry-card card-b2b text-center p-6" data-industry="logistics">
-                        <div class="industry-icon bg-gradient-to-br from-white-900/20 to-white-900/10">
-                            <i class="fas fa-shipping-fast text-2xl text-white-900"></i>
-                        </div>
-                        <h3 class="text-lg font-bold mb-2 text-white-900">Logistics</h3>
-                        <p class="text-white-600 text-sm">Transportation & warehousing</p>
-                        <div class="mt-4 pt-4 border-t border-gray-100">
-                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
-                                Learn More <i class="fas fa-arrow-right ml-1"></i>
-                            </button>
+                    <div class="industry-card card-b2b" data-industry="logistics">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Logistics Industry" class="card-image">
+                        <div class="industry-card-content">
+                            <div class="industry-icon">
+                                <i class="fas fa-shipping-fast"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-gray-900">Logistics</h3>
+                            <p class="text-gray-600 text-sm">Transportation & warehousing</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                     
                     <!-- Construction Card -->
-                    <div class="industry-card card-b2b text-center p-6" data-industry="construction">
-                        <div class="industry-icon bg-gradient-to-br from-[#DB1616]/20 to-[#DB1616]/10">
-                            <i class="fas fa-hard-hat text-2xl text-[#DB1616]"></i>
-                        </div>
-                        <h3 class="text-lg font-bold mb-2 text-white-900">Construction</h3>
-                        <p class="text-white-600 text-sm">Building materials & services</p>
-                        <div class="mt-4 pt-4 border-t border-gray-100">
-                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
-                                Learn More <i class="fas fa-arrow-right ml-1"></i>
-                            </button>
+                    <div class="industry-card card-b2b" data-industry="construction">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Construction Industry" class="card-image">
+                        <div class="industry-card-content">
+                            <div class="industry-icon">
+                                <i class="fas fa-hard-hat"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-gray-900">Construction</h3>
+                            <p class="text-gray-600 text-sm">Building materials & services</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Technology Card -->
-                    <div class="industry-card card-b2b text-center p-6" data-industry="technology">
-                        <div class="industry-icon bg-gradient-to-br from-[#008000]/20 to-[#DB1616]/10">
-                            <i class="fas fa-laptop-code text-2xl text-[#4a00b0]"></i>
-                        </div>
-                        <h3 class="text-lg font-bold mb-2 text-white-900">Technology</h3>
-                        <p class="text-white-600 text-sm">IT solutions & digital services</p>
-                        <div class="mt-4 pt-4 border-t border-gray-100">
-                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
-                                Learn More <i class="fas fa-arrow-right ml-1"></i>
-                            </button>
+                    <div class="industry-card card-b2b" data-industry="technology">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Technology Industry" class="card-image">
+                        <div class="industry-card-content">
+                            <div class="industry-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-gray-900">Technology</h3>
+                            <p class="text-gray-600 text-sm">IT solutions & digital services</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Agriculture Card -->
-                    <div class="industry-card card-b2b text-center p-6" data-industry="agriculture">
-                        <div class="industry-icon bg-gradient-to-br from-[#008000]/20 to-[#008000]/10">
-                            <i class="fas fa-tractor text-2xl text-[#008000]"></i>
-                        </div>
-                        <h3 class="text-lg font-bold mb-2 text-white-900">Agriculture</h3>
-                        <p class="text-white-600 text-sm">Farming & food production</p>
-                        <div class="mt-4 pt-4 border-t border-gray-100">
-                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
-                                Learn More <i class="fas fa-arrow-right ml-1"></i>
-                            </button>
+                    <div class="industry-card card-b2b" data-industry="agriculture">
+                        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Agriculture Industry" class="card-image">
+                        <div class="industry-card-content">
+                            <div class="industry-icon">
+                                <i class="fas fa-tractor"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-gray-900">Agriculture</h3>
+                            <p class="text-gray-600 text-sm">Farming & food production</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Tourism Card -->
-                    <div class="industry-card card-b2b text-center p-6" data-industry="tourism">
-                        <div class="industry-icon bg-gradient-to-br from-[#DB1616]/20 to-[#008000]/10">
-                            <i class="fas fa-umbrella-beach text-2xl text-[#FF6B00]"></i>
-                        </div>
-                        <h3 class="text-lg font-bold mb-2 text-white-900">Tourism</h3>
-                        <p class="text-white-600 text-sm">Hospitality & travel services</p>
-                        <div class="mt-4 pt-4 border-t border-gray-100">
-                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
-                                Learn More <i class="fas fa-arrow-right ml-1"></i>
-                            </button>
+                    <div class="industry-card card-b2b" data-industry="tourism">
+                        <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tourism Industry" class="card-image">
+                        <div class="industry-card-content">
+                            <div class="industry-icon">
+                                <i class="fas fa-umbrella-beach"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-gray-900">Tourism</h3>
+                            <p class="text-gray-600 text-sm">Hospitality & travel services</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Healthcare Card -->
-                    <div class="industry-card card-b2b text-center p-6" data-industry="healthcare">
-                        <div class="industry-icon bg-gradient-to-br from-[#DB1616]/20 to-[#DB1616]/10">
-                            <i class="fas fa-hospital text-2xl text-[#DB1616]"></i>
-                        </div>
-                        <h3 class="text-lg font-bold mb-2 text-white-900">Healthcare</h3>
-                        <p class="text-white-600 text-sm">Medical equipment & services</p>
-                        <div class="mt-4 pt-4 border-t border-gray-100">
-                            <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
-                                Learn More <i class="fas fa-arrow-right ml-1"></i>
-                            </button>
+                    <div class="industry-card card-b2b" data-industry="healthcare">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Healthcare Industry" class="card-image">
+                        <div class="industry-card-content">
+                            <div class="industry-icon">
+                                <i class="fas fa-hospital"></i>
+                            </div>
+                            <h3 class="text-lg font-bold mb-2 text-gray-900">Healthcare</h3>
+                            <p class="text-gray-600 text-sm">Medical equipment & services</p>
+                            <div class="mt-4 pt-4 border-t border-gray-100">
+                                <button class="text-[#DB1616] text-sm font-semibold hover:text-[#b31212] transition">
+                                    Learn More <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-                
-        <!-- Partnership Success Section -->
+            </div>
+        </section>
+        
+        <!-- Partnership Success Section - UPDATED WITH LIVE TRENDS -->
         <section id="partnership-success" class="professional-section">
             <div class="container mx-auto px-4">
                 <div class="section-header">
@@ -2791,8 +3512,6 @@
                                     <span>-25%</span>
                                 </div>
 
-                                
-                                
                                 <!-- Chart Area -->
                                 <div class="absolute left-12 right-0 top-0 bottom-0 border-l border-b border-gray-200">
                                     <!-- Grid lines -->
@@ -2804,57 +3523,72 @@
                                     <div class="absolute left-0 right-0 top-0 bottom-0 flex items-end justify-around">
                                         <!-- 2019 - Base year -->
                                         <div class="flex flex-col items-center" style="width: 18%">
-                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#DB1616] to-[#FF6B6B] flex items-center justify-center mb-2 shadow-lg">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#DB1616] to-[#FF6B6B] flex items-center justify-center mb-2 shadow-lg animate-pulse-slow">
                                                 <span class="text-white font-bold text-xs">2019</span>
                                             </div>
                                             <div class="w-4 bg-gradient-to-t from-[#DB1616]/30 to-[#DB1616]/10 rounded-t-lg" style="height: 40%">
                                                 <div class="w-full h-full bg-gradient-to-t from-[#DB1616] to-[#FF6B6B] rounded-t-lg"></div>
                                             </div>
                                             <div class="mt-2 text-xs font-semibold text-gray-700">0%</div>
+                                            <span class="trend-indicator trend-stable mt-1">
+                                                <i class="fas fa-minus"></i> Stable
+                                            </span>
                                         </div>
                                         
                                         <!-- 2020 - Negative growth -->
                                         <div class="flex flex-col items-center" style="width: 18%">
-                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#4A5568] to-[#718096] flex items-center justify-center mb-2 shadow-lg">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#4A5568] to-[#718096] flex items-center justify-center mb-2 shadow-lg animate-pulse-slow">
                                                 <span class="text-white font-bold text-xs">2020</span>
                                             </div>
                                             <div class="w-4 bg-gradient-to-t from-[#4A5568]/30 to-[#4A5568]/10 rounded-t-lg" style="height: 20%">
                                                 <div class="w-full h-full bg-gradient-to-t from-[#4A5568] to-[#718096] rounded-t-lg"></div>
                                             </div>
                                             <div class="mt-2 text-xs font-semibold text-gray-700">-25%</div>
+                                            <span class="trend-indicator trend-down mt-1">
+                                                <i class="fas fa-arrow-down"></i> -2.1%
+                                            </span>
                                         </div>
                                         
                                         <!-- 2021 - Recovery -->
                                         <div class="flex flex-col items-center" style="width: 18%">
-                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#008000] to-[#48BB78] flex items-center justify-center mb-2 shadow-lg">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#008000] to-[#48BB78] flex items-center justify-center mb-2 shadow-lg animate-pulse-slow">
                                                 <span class="text-white font-bold text-xs">2021</span>
                                             </div>
                                             <div class="w-4 bg-gradient-to-t from-[#008000]/30 to-[#008000]/10 rounded-t-lg" style="height: 60%">
                                                 <div class="w-full h-full bg-gradient-to-t from-[#008000] to-[#48BB78] rounded-t-lg"></div>
                                             </div>
                                             <div class="mt-2 text-xs font-semibold text-gray-700">+50%</div>
+                                            <span class="trend-indicator trend-up mt-1">
+                                                <i class="fas fa-arrow-up"></i> +75%
+                                            </span>
                                         </div>
                                         
                                         <!-- 2022 - Strong growth -->
                                         <div class="flex flex-col items-center" style="width: 18%">
-                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#008000] to-[#48BB78] flex items-center justify-center mb-2 shadow-lg">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#008000] to-[#48BB78] flex items-center justify-center mb-2 shadow-lg animate-pulse-slow">
                                                 <span class="text-white font-bold text-xs">2022</span>
                                             </div>
                                             <div class="w-4 bg-gradient-to-t from-[#008000]/30 to-[#008000]/10 rounded-t-lg" style="height: 80%">
                                                 <div class="w-full h-full bg-gradient-to-t from-[#008000] to-[#48BB78] rounded-t-lg"></div>
                                             </div>
                                             <div class="mt-2 text-xs font-semibold text-gray-700">+75%</div>
+                                            <span class="trend-indicator trend-up mt-1">
+                                                <i class="fas fa-arrow-up"></i> +25%
+                                            </span>
                                         </div>
                                         
                                         <!-- 2023 - Peak growth -->
                                         <div class="flex flex-col items-center" style="width: 18%">
-                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#008000] to-[#48BB78] flex items-center justify-center mb-2 shadow-lg">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-[#008000] to-[#48BB78] flex items-center justify-center mb-2 shadow-lg animate-pulse-slow">
                                                 <span class="text-white font-bold text-xs">2023</span>
                                             </div>
                                             <div class="w-4 bg-gradient-to-t from-[#008000]/30 to-[#008000]/10 rounded-t-lg" style="height: 94%">
                                                 <div class="w-full h-full bg-gradient-to-t from-[#008000] to-[#48BB78] rounded-t-lg"></div>
                                             </div>
                                             <div class="mt-2 text-xs font-semibold text-gray-700">+94%</div>
+                                            <span class="trend-indicator trend-up mt-1">
+                                                <i class="fas fa-arrow-up"></i> +19%
+                                            </span>
                                         </div>
                                     </div>
                                     
@@ -2879,21 +3613,59 @@
                                 </div>
                             </div>
                             
-                            <!-- Growth Stats Table -->
+                            <!-- Growth Stats Table with Live Trends -->
                             <div class="overflow-x-auto">
                                 <table class="w-full border-collapse">
                                     <thead>
                                         <tr class="bg-gray-50">
-                                            <th class="py-3 px-4 text-left font-semibold text-gray-700 border-b">Client Success</th>
-                                            <th class="py-3 px-4 text-left font-semibold text-gray-700 border-b">Avg. Growth</th>
-                                            <th class="py-3 px-4 text-left font-semibold text-gray-700 border-b">Months ROI</th>
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700 border-b">Metric</th>
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700 border-b">Value</th>
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700 border-b">24h Trend</th>
+                                            <th class="py-3 px-4 text-left font-semibold text-gray-700 border-b">7d Trend</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
+                                            <td class="py-3 px-4 border-b font-medium">Client Success</td>
                                             <td class="py-3 px-4 border-b text-lg font-bold text-[#DB1616]">94%</td>
+                                            <td class="py-3 px-4 border-b">
+                                                <span class="trend-indicator trend-up">
+                                                    <i class="fas fa-arrow-up"></i> +2.3%
+                                                </span>
+                                            </td>
+                                            <td class="py-3 px-4 border-b">
+                                                <span class="trend-indicator trend-up">
+                                                    <i class="fas fa-arrow-up"></i> +5.7%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 px-4 border-b font-medium">Avg. Growth</td>
                                             <td class="py-3 px-4 border-b text-lg font-bold text-[#008000]">150%</td>
-                                            <td class="py-3 px-4 border-b text-lg font-bold text-gray-900">24</td>
+                                            <td class="py-3 px-4 border-b">
+                                                <span class="trend-indicator trend-up">
+                                                    <i class="fas fa-arrow-up"></i> +1.8%
+                                                </span>
+                                            </td>
+                                            <td class="py-3 px-4 border-b">
+                                                <span class="trend-indicator trend-up">
+                                                    <i class="fas fa-arrow-up"></i> +4.2%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 px-4 border-b font-medium">ROI Timeline</td>
+                                            <td class="py-3 px-4 border-b text-lg font-bold text-gray-900">24 Months</td>
+                                            <td class="py-3 px-4 border-b">
+                                                <span class="trend-indicator trend-down">
+                                                    <i class="fas fa-arrow-down"></i> -1.5%
+                                                </span>
+                                            </td>
+                                            <td class="py-3 px-4 border-b">
+                                                <span class="trend-indicator trend-down">
+                                                    <i class="fas fa-arrow-down"></i> -3.2%
+                                                </span>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -2901,13 +3673,19 @@
                         </div>
                     </div>
                     
-                    <!-- Stats Highlights -->
+                    <!-- Stats Highlights with Live Trends -->
                     <div class="stats-highlights">
                         <div class="stat-highlight-item">
                             <span class="stat-highlight-value growth">+94%</span>
                             <h4 class="stat-highlight-label">Growth</h4>
                             <p class="stat-highlight-description">Overall business growth from 2019 to 2023</p>
-                            <div class="mt-3 text-xs text-gray-500">
+                            <div class="mt-3 flex items-center justify-center gap-2">
+                                <span class="trend-indicator trend-up">
+                                    <i class="fas fa-arrow-up"></i> +2.3%
+                                </span>
+                                <span class="text-xs text-gray-500">24h</span>
+                            </div>
+                            <div class="mt-1 text-xs text-gray-500">
                                 <i class="fas fa-chart-line mr-1"></i> 5-year compound growth
                             </div>
                         </div>
@@ -2916,7 +3694,13 @@
                             <span class="stat-highlight-value success">94%</span>
                             <h4 class="stat-highlight-label">Client Success</h4>
                             <p class="stat-highlight-description">Satisfied clients achieving their business objectives</p>
-                            <div class="mt-3 text-xs text-gray-500">
+                            <div class="mt-3 flex items-center justify-center gap-2">
+                                <span class="trend-indicator trend-up">
+                                    <i class="fas fa-arrow-up"></i> +1.2%
+                                </span>
+                                <span class="text-xs text-gray-500">24h</span>
+                            </div>
+                            <div class="mt-1 text-xs text-gray-500">
                                 <i class="fas fa-user-check mr-1"></i> 500+ successful partnerships
                             </div>
                         </div>
@@ -2925,7 +3709,13 @@
                             <span class="stat-highlight-value avg-growth">150%</span>
                             <h4 class="stat-highlight-label">Avg. Growth</h4>
                             <p class="stat-highlight-description">Average growth rate for partnered businesses</p>
-                            <div class="mt-3 text-xs text-gray-500">
+                            <div class="mt-3 flex items-center justify-center gap-2">
+                                <span class="trend-indicator trend-up">
+                                    <i class="fas fa-arrow-up"></i> +3.7%
+                                </span>
+                                <span class="text-xs text-gray-500">24h</span>
+                            </div>
+                            <div class="mt-1 text-xs text-gray-500">
                                 <i class="fas fa-rocket mr-1"></i> 2x industry average
                             </div>
                         </div>
@@ -2934,41 +3724,67 @@
                             <span class="stat-highlight-value roi">24 Months</span>
                             <h4 class="stat-highlight-label">ROI Timeline</h4>
                             <p class="stat-highlight-description">Average return on investment period</p>
-                            <div class="mt-3 text-xs text-gray-500">
+                            <div class="mt-3 flex items-center justify-center gap-2">
+                                <span class="trend-indicator trend-down">
+                                    <i class="fas fa-arrow-down"></i> -0.8%
+                                </span>
+                                <span class="text-xs text-gray-500">24h</span>
+                            </div>
+                            <div class="mt-1 text-xs text-gray-500">
                                 <i class="fas fa-clock mr-1"></i> Faster than market average
                             </div>
                         </div>
                     </div>
                     
-                    <!-- Growth Journey Description -->
+                    <!-- Growth Journey Description with Live Updates -->
                     <div class="mt-12 w-full">
                         <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
-                            <h3 class="text-xl font-bold mb-4 text-gray-900">5-Year Growth Journey</h3>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-xl font-bold text-gray-900">5-Year Growth Journey</h3>
+                                <span class="trend-indicator trend-up">
+                                    <i class="fas fa-sync-alt fa-spin mr-1"></i> Live
+                                </span>
+                            </div>
                             <div class="grid md:grid-cols-5 gap-4">
-                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#DB1616]/5 to-transparent">
+                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#DB1616]/5 to-transparent relative">
                                     <div class="text-lg font-bold text-[#DB1616] mb-1">2019</div>
                                     <div class="text-sm text-gray-600">Baseline Year</div>
                                     <div class="text-xs text-gray-500 mt-2">Market entry & foundation</div>
+                                    <span class="trend-indicator trend-stable absolute top-2 right-2 text-xs">
+                                        <i class="fas fa-minus"></i>
+                                    </span>
                                 </div>
-                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#4A5568]/5 to-transparent">
+                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#4A5568]/5 to-transparent relative">
                                     <div class="text-lg font-bold text-gray-700 mb-1">2020</div>
                                     <div class="text-sm text-gray-600">Challenges</div>
                                     <div class="text-xs text-gray-500 mt-2">Market adaptation & resilience</div>
+                                    <span class="trend-indicator trend-down absolute top-2 right-2 text-xs">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </span>
                                 </div>
-                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#008000]/5 to-transparent">
+                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#008000]/5 to-transparent relative">
                                     <div class="text-lg font-bold text-[#008000] mb-1">2021</div>
                                     <div class="text-sm text-gray-600">Recovery</div>
                                     <div class="text-xs text-gray-500 mt-2">Strategic partnerships formed</div>
+                                    <span class="trend-indicator trend-up absolute top-2 right-2 text-xs">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </span>
                                 </div>
-                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#008000]/10 to-transparent">
+                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#008000]/10 to-transparent relative">
                                     <div class="text-lg font-bold text-[#008000] mb-1">2022</div>
                                     <div class="text-sm text-gray-600">Growth</div>
                                     <div class="text-xs text-gray-500 mt-2">Market expansion & scaling</div>
+                                    <span class="trend-indicator trend-up absolute top-2 right-2 text-xs">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </span>
                                 </div>
-                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#008000]/15 to-transparent">
+                                <div class="text-center p-4 rounded-lg bg-gradient-to-br from-[#008000]/15 to-transparent relative">
                                     <div class="text-lg font-bold text-[#008000] mb-1">2023</div>
                                     <div class="text-sm text-gray-600">Peak Performance</div>
                                     <div class="text-xs text-gray-500 mt-2">Market leadership established</div>
+                                    <span class="trend-indicator trend-up absolute top-2 right-2 text-xs">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -3183,7 +3999,7 @@
                 </div>
                 
                 <div class="button-container">
-                    <a href="#" class="btn-b2b px-8 py-3">
+                    <a href="#" class="btn-b2b px-8 py-3" id="viewAllArticles">
                         <i class="fas fa-newspaper mr-2"></i> View All Articles
                     </a>
                 </div>
@@ -3394,7 +4210,7 @@
         let isUserLoggedIn = false;
         let currentUser = null;
         
-        // Industry data for detail pages
+        // Industry data for detail pages with product images (converted to OMR)
         const industryData = {
             'oil-gas': {
                 title: 'Oil & Gas',
@@ -3403,6 +4219,101 @@
                 color: '#DB1616',
                 tags: ['Energy', 'Extraction', 'Refining', 'Distribution'],
                 overview: `Oil & Gas is the backbone of Oman's economy, contributing significantly to the country's GDP and export revenues. Oman has been strategically developing its energy sector with a focus on sustainable extraction and value-added processing. The sector encompasses upstream activities (exploration and production), midstream (transportation and storage), and downstream (refining and distribution). Oman's strategic location along key shipping routes makes it an important player in the global energy market.`,
+                headerImage: 'Image/oil gas.jpg',
+                products: [
+                    {
+                        id: 1,
+                        name: 'High-Pressure Drilling Pumps',
+                        image: 'Image/High-Pressure Drilling Pumps.jpg',
+                        description: 'Industrial-grade triplex pumps for deep well drilling operations, capable of handling extreme pressures up to 5,000 PSI with continuous operation capability.',
+                        price: 'OMR 17,300 - OMR 46,150',
+                        rating: 4.8,
+                        reviews: 156,
+                        badge: 'Best Seller',
+                        features: [
+                            '5,000 PSI maximum operating pressure',
+                            'Alloy steel construction for durability',
+                            'Automated pressure control system',
+                            'Energy efficient motor (up to 30% savings)',
+                            '24/7 remote monitoring capability'
+                        ],
+                        specs: {
+                            warranty: '5 Years',
+                            delivery: '14-21 Days',
+                            minOrder: '1 Unit',
+                            certification: 'API 7K, ISO 9001'
+                        }
+                    },
+                    {
+                        id: 2,
+                        name: 'Pipeline Valves & Fittings',
+                        image: 'Image/Pipeline Valves & Fittings.jpg',
+                        description: 'API-certified gate valves, ball valves, and pipeline fittings for oil & gas transportation, available in various sizes from 2" to 48" with corrosion-resistant coating.',
+                        price: 'OMR 960 - OMR 5,770',
+                        rating: 4.6,
+                        reviews: 89,
+                        badge: 'Premium',
+                        features: [
+                            'API 6D and 600 certification',
+                            'Corrosion-resistant epoxy coating',
+                            'Fire-safe design certified',
+                            'Low-emission packing system',
+                            'Available in carbon steel, stainless steel'
+                        ],
+                        specs: {
+                            warranty: '3 Years',
+                            delivery: '7-14 Days',
+                            minOrder: '2 Units',
+                            certification: 'API 6D, API 600, CE'
+                        }
+                    },
+                    {
+                        id: 3,
+                        name: 'Refinery Processing Units',
+                        image: 'Image/Refinery Processing Units.jpg',
+                        description: 'Modular processing units for refineries including distillation columns, heat exchangers, and separation systems designed for efficiency and reliability.',
+                        price: 'OMR 96,150+',
+                        rating: 4.9,
+                        reviews: 42,
+                        badge: 'Industrial',
+                        features: [
+                            'Modular design for easy installation',
+                            'Advanced process control systems',
+                            'Energy recovery systems included',
+                            'Compliance with international standards',
+                            'Customizable for specific requirements'
+                        ],
+                        specs: {
+                            warranty: '7 Years',
+                            delivery: '90-120 Days',
+                            minOrder: '1 Unit',
+                            certification: 'ASME, API, ISO'
+                        }
+                    },
+                    {
+                        id: 4,
+                        name: 'Safety & Monitoring Systems',
+                        image: 'Image/Safety & Monitoring Systems.jpg',
+                        description: 'Advanced safety monitoring systems with real-time sensors, emergency shutdown capabilities, and integrated control room software.',
+                        price: 'OMR 3,270 - OMR 17,300',
+                        rating: 4.7,
+                        reviews: 213,
+                        badge: 'New',
+                        features: [
+                            'Real-time gas detection sensors',
+                            'Emergency shutdown automation',
+                            'Cloud-based monitoring platform',
+                            'Mobile app for remote alerts',
+                            'Compliance with SIL 2/3 standards'
+                        ],
+                        specs: {
+                            warranty: '3 Years',
+                            delivery: '10-15 Days',
+                            minOrder: '1 System',
+                            certification: 'SIL 2, ATEX, IECEx'
+                        }
+                    }
+                ],
                 services: [
                     {
                         icon: 'fa-cogs',
@@ -3449,6 +4360,101 @@
                 color: '#008000',
                 tags: ['Industrial', 'Production', 'Automation', 'Materials'],
                 overview: `Oman's manufacturing sector has experienced significant growth, driven by government initiatives to diversify the economy away from oil dependency. The sector includes petrochemicals, metals, construction materials, food processing, and consumer goods manufacturing. Strategic investments in industrial zones and technology adoption are transforming Oman into a regional manufacturing hub.`,
+                headerImage: 'https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                products: [
+                    {
+                        id: 1,
+                        name: 'CNC Machining Centers',
+                        image: 'Image/CNC Machining Centers.jpg',
+                        description: '5-axis CNC machining centers for precision manufacturing of complex industrial components with high accuracy and repeatability.',
+                        price: 'OMR 32,690 - OMR 96,150',
+                        rating: 4.9,
+                        reviews: 78,
+                        badge: 'Premium',
+                        features: [
+                            '5-axis simultaneous machining',
+                            '±0.001mm positioning accuracy',
+                            'Automated tool changer (40 tools)',
+                            'High-speed spindle up to 15,000 RPM',
+                            'Integrated CAD/CAM software'
+                        ],
+                        specs: {
+                            warranty: '3 Years',
+                            delivery: '30-45 Days',
+                            minOrder: '1 Unit',
+                            certification: 'ISO 9001, CE'
+                        }
+                    },
+                    {
+                        id: 2,
+                        name: 'Injection Molding Machines',
+                        image: 'Image/Injection Molding Machines.jpg',
+                        description: 'High-speed injection molding machines for plastic and metal components production with energy-efficient servo motors.',
+                        price: 'OMR 13,460 - OMR 69,230',
+                        rating: 4.7,
+                        reviews: 124,
+                        badge: 'Best Seller',
+                        features: [
+                            'Clamping force 50-500 tons',
+                            'Servo-driven energy savings up to 50%',
+                            'Touchscreen PLC control',
+                            'Quick mold change system',
+                            'Data logging and reporting'
+                        ],
+                        specs: {
+                            warranty: '2 Years',
+                            delivery: '20-30 Days',
+                            minOrder: '1 Unit',
+                            certification: 'CE, ISO'
+                        }
+                    },
+                    {
+                        id: 3,
+                        name: 'Automated Assembly Lines',
+                        image: 'Image/Automated Assembly Lines.jpg',
+                        description: 'Custom-designed automated assembly lines with robotic integration for mass production with quality control systems.',
+                        price: 'OMR 57,690+',
+                        rating: 4.8,
+                        reviews: 36,
+                        badge: 'Industrial',
+                        features: [
+                            'Modular and scalable design',
+                            'Integrated vision inspection',
+                            'Collaborative robots for flexibility',
+                            'Production monitoring dashboard',
+                            'Quick changeover capabilities'
+                        ],
+                        specs: {
+                            warranty: '3 Years',
+                            delivery: '60-90 Days',
+                            minOrder: '1 Line',
+                            certification: 'ISO, CE'
+                        }
+                    },
+                    {
+                        id: 4,
+                        name: 'Quality Control Systems',
+                        image: 'Image/Quality Control Systems.jpg',
+                        description: 'Vision-based quality control systems with AI-powered defect detection for manufacturing quality assurance.',
+                        price: 'OMR 4,615 - OMR 21,150',
+                        rating: 4.6,
+                        reviews: 92,
+                        badge: 'New',
+                        features: [
+                            'High-resolution cameras (5MP-20MP)',
+                            'AI-based defect recognition',
+                            'Real-time rejection mechanism',
+                            'Statistical process control',
+                            'Integration with MES/ERP'
+                        ],
+                        specs: {
+                            warranty: '2 Years',
+                            delivery: '10-15 Days',
+                            minOrder: '1 System',
+                            certification: 'ISO, CE'
+                        }
+                    }
+                ],
                 services: [
                     {
                         icon: 'fa-robot',
@@ -3481,7 +4487,7 @@
                     }
                 ],
                 stats: {
-                    production: '$15B Annual',
+                    production: 'OMR 5.77B Annual',
                     growth: '8.2%',
                     gdpContribution: '12%',
                     employment: '150,000+',
@@ -3495,6 +4501,101 @@
                 color: '#4A5568',
                 tags: ['Transport', 'Warehousing', 'Distribution', 'Supply Chain'],
                 overview: `Oman's strategic location at the crossroads of global trade routes positions it as a key logistics hub. With world-class ports, airports, and road networks, Oman offers efficient connectivity between East and West. The logistics sector supports Oman's economic diversification and serves as a gateway for regional trade.`,
+                headerImage: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                products: [
+                    {
+                        id: 1,
+                        name: 'Container Handling Equipment',
+                        image: 'Image/Container Handling Equipment.jpg',
+                        description: 'Reach stackers, forklifts, and container handling equipment for port operations with lifting capacities up to 45 tons.',
+                        price: 'OMR 28,846 - OMR 134,615',
+                        rating: 4.8,
+                        reviews: 67,
+                        badge: 'Industrial',
+                        features: [
+                            'Lifting capacity up to 45 tons',
+                            'Stacking height up to 5 containers',
+                            'Diesel or electric options',
+                            '360° visibility cabin',
+                            'Telematics for fleet management'
+                        ],
+                        specs: {
+                            warranty: '2 Years',
+                            delivery: '30-45 Days',
+                            minOrder: '1 Unit',
+                            certification: 'ISO, CE'
+                        }
+                    },
+                    {
+                        id: 2,
+                        name: 'Warehouse Management Systems',
+                        image: 'Image/Warehouse Management Systems.jpg',
+                        description: 'Cloud-based WMS with inventory tracking, barcode scanning, and real-time analytics for warehouse optimization.',
+                        price: 'OMR 5,769/year',
+                        rating: 4.7,
+                        reviews: 145,
+                        badge: 'Software',
+                        features: [
+                            'Real-time inventory tracking',
+                            'Barcode/RFID integration',
+                            'Pick/pack optimization',
+                            'Multi-warehouse support',
+                            'Integration with ERP systems'
+                        ],
+                        specs: {
+                            warranty: '24/7 Support',
+                            delivery: 'Immediate',
+                            minOrder: 'Annual Subscription',
+                            certification: 'ISO 27001'
+                        }
+                    },
+                    {
+                        id: 3,
+                        name: 'Cold Storage Solutions',
+                        image: 'Image/Cold Storage Solutions.jpg',
+                        description: 'Modular cold storage units and refrigeration systems for perishable goods with temperature ranges from -25°C to +5°C.',
+                        price: 'OMR 9,615 - OMR 46,154',
+                        rating: 4.6,
+                        reviews: 53,
+                        badge: 'Premium',
+                        features: [
+                            'Temperature range -25°C to +5°C',
+                            'Energy-efficient refrigeration',
+                            'Remote monitoring and alerts',
+                            'Modular and expandable design',
+                            'Backup power systems'
+                        ],
+                        specs: {
+                            warranty: '3 Years',
+                            delivery: '20-30 Days',
+                            minOrder: '1 Unit',
+                            certification: 'ISO, CE'
+                        }
+                    },
+                    {
+                        id: 4,
+                        name: 'Fleet Tracking Systems',
+                        image: 'Image/Fleet Tracking Systems.png',
+                        description: 'GPS fleet tracking and telematics systems with real-time monitoring, route optimization, and driver behavior analysis.',
+                        price: 'OMR 192 - OMR 962 per vehicle',
+                        rating: 4.5,
+                        reviews: 187,
+                        badge: 'New',
+                        features: [
+                            'Real-time GPS tracking',
+                            'Route optimization algorithms',
+                            'Driver behavior monitoring',
+                            'Fuel consumption analytics',
+                            'Maintenance alerts'
+                        ],
+                        specs: {
+                            warranty: '2 Years',
+                            delivery: '3-5 Days',
+                            minOrder: '5 Vehicles',
+                            certification: 'ISO, CE'
+                        }
+                    }
+                ],
                 services: [
                     {
                         icon: 'fa-ship',
@@ -3541,6 +4642,101 @@
                 color: '#DB1616',
                 tags: ['Infrastructure', 'Building', 'Materials', 'Development'],
                 overview: `Oman's construction sector is experiencing rapid growth driven by infrastructure development, urbanization, and economic diversification projects. Major initiatives include transportation networks, residential developments, commercial complexes, and industrial facilities supporting Oman's Vision 2040.`,
+                headerImage: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                products: [
+                    {
+                        id: 1,
+                        name: 'Heavy Construction Equipment',
+                        image: 'Image/Heavy Construction Equipment.jpg',
+                        description: 'Excavators, bulldozers, cranes, and earthmoving equipment for large-scale projects with advanced hydraulic systems.',
+                        price: 'OMR 19,230 - OMR 192,308',
+                        rating: 4.9,
+                        reviews: 112,
+                        badge: 'Industrial',
+                        features: [
+                            'Operating weight 10-50 tons',
+                            'Fuel-efficient Tier 4 engines',
+                            'GPS-guided grading systems',
+                            'Quick-attach coupler system',
+                            'Telematics for fleet management'
+                        ],
+                        specs: {
+                            warranty: '3 Years',
+                            delivery: '30-45 Days',
+                            minOrder: '1 Unit',
+                            certification: 'ISO, CE'
+                        }
+                    },
+                    {
+                        id: 2,
+                        name: 'Structural Steel',
+                        image: 'Image/Structural Steel.jpg',
+                        description: 'High-grade structural steel beams, columns, and reinforcement bars meeting international standards for construction.',
+                        price: 'OMR 308 - OMR 962 per ton',
+                        rating: 4.7,
+                        reviews: 89,
+                        badge: 'Best Seller',
+                        features: [
+                            'Grades S275, S355, S460',
+                            'Custom cut and drilled',
+                            'Fire-resistant coating options',
+                            'Mill certificates provided',
+                            'Just-in-time delivery'
+                        ],
+                        specs: {
+                            warranty: '10 Years',
+                            delivery: '15-25 Days',
+                            minOrder: '10 Tons',
+                            certification: 'EN 10025, ASTM'
+                        }
+                    },
+                    {
+                        id: 3,
+                        name: 'Concrete Batching Plants',
+                        image: 'Image/Concrete Batching Plants.jpg',
+                        description: 'Mobile and stationary concrete batching plants with automated mixing systems for consistent quality.',
+                        price: 'OMR 32,692 - OMR 134,615',
+                        rating: 4.8,
+                        reviews: 46,
+                        badge: 'Premium',
+                        features: [
+                            'Output 30-120 m³/hour',
+                            'Computerized batching control',
+                            'Moisture compensation sensors',
+                            'Mobile or stationary options',
+                            'Low maintenance design'
+                        ],
+                        specs: {
+                            warranty: '3 Years',
+                            delivery: '40-60 Days',
+                            minOrder: '1 Unit',
+                            certification: 'ISO, CE'
+                        }
+                    },
+                    {
+                        id: 4,
+                        name: 'Scaffolding & Formwork',
+                        image: 'Image/Scaffolding & Formwork.jpg',
+                        description: 'Modular scaffolding systems and formwork solutions for construction projects with safety certification.',
+                        price: 'OMR 5,769 - OMR 30,769',
+                        rating: 4.6,
+                        reviews: 134,
+                        badge: 'New',
+                        features: [
+                            'Galvanized steel construction',
+                            'Quick assembly system',
+                            'Load capacity up to 75 kN/m²',
+                            'Adjustable heights',
+                            'Safety guardrails included'
+                        ],
+                        specs: {
+                            warranty: '5 Years',
+                            delivery: '10-20 Days',
+                            minOrder: '1 Set',
+                            certification: 'EN 12810, EN 12811'
+                        }
+                    }
+                ],
                 services: [
                     {
                         icon: 'fa-building',
@@ -3573,11 +4769,575 @@
                     }
                 ],
                 stats: {
-                    projects: '$4.2B Annual',
+                    projects: 'OMR 1.62B Annual',
                     growth: '9.8%',
                     gdpContribution: '7%',
                     employment: '220,000+',
                     housing: '50,000 units'
+                }
+            },
+            'technology': {
+                title: 'Technology',
+                subtitle: 'IT solutions & digital services for Oman\'s digital transformation',
+                icon: 'fa-laptop-code',
+                color: '#4a00b0',
+                tags: ['IT', 'Software', 'Digital', 'Innovation'],
+                overview: `Oman's technology sector is rapidly evolving, driven by digital transformation initiatives and the growth of tech startups. The sector encompasses software development, IT services, telecommunications, and emerging technologies like AI and IoT.`,
+                headerImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                products: [
+                    {
+                        id: 1,
+                        name: 'Enterprise Software Solutions',
+                        image: 'Image/Enterprise Software Solutions.jpg',
+                        description: 'Comprehensive ERP, CRM, and business management software tailored for Omani businesses with cloud deployment options.',
+                        price: 'OMR 5,769 - OMR 38,462',
+                        rating: 4.8,
+                        reviews: 112,
+                        badge: 'Best Seller',
+                        features: [
+                            'Modular design for scalability',
+                            'Cloud or on-premise deployment',
+                            'Arabic/English bilingual interface',
+                            'Integration with local banking systems',
+                            '24/7 technical support'
+                        ],
+                        specs: {
+                            warranty: '1 Year',
+                            delivery: 'Immediate',
+                            minOrder: '1 License',
+                            certification: 'ISO 27001, GDPR'
+                        }
+                    },
+                    {
+                        id: 2,
+                        name: 'Cybersecurity Solutions',
+                        image: 'Image/Cybersecurity Solutions.jpg',
+                        description: 'Advanced cybersecurity packages including firewalls, endpoint protection, and security monitoring for businesses.',
+                        price: 'OMR 1,923 - OMR 15,385',
+                        rating: 4.9,
+                        reviews: 78,
+                        badge: 'Premium',
+                        features: [
+                            'Next-gen firewall protection',
+                            '24/7 security monitoring',
+                            'Incident response team',
+                            'Employee security training',
+                            'Regular security audits'
+                        ],
+                        specs: {
+                            warranty: '1 Year',
+                            delivery: '3-5 Days',
+                            minOrder: '1 Package',
+                            certification: 'ISO 27001, SOC 2'
+                        }
+                    },
+                    {
+                        id: 3,
+                        name: 'Cloud Infrastructure Services',
+                        image: 'Image/Cloud Infrastructure Services.jpg',
+                        description: 'Scalable cloud computing solutions including IaaS, PaaS, and managed cloud services for businesses.',
+                        price: 'OMR 962 - OMR 7,692/month',
+                        rating: 4.7,
+                        reviews: 56,
+                        badge: 'New',
+                        features: [
+                            '99.9% uptime guarantee',
+                            'Auto-scaling capabilities',
+                            'Disaster recovery included',
+                            'Local data centers in Oman',
+                            '24/7 technical support'
+                        ],
+                        specs: {
+                            warranty: 'SLA Guarantee',
+                            delivery: 'Immediate',
+                            minOrder: 'Monthly Subscription',
+                            certification: 'ISO 27001, SOC 1'
+                        }
+                    },
+                    {
+                        id: 4,
+                        name: 'Digital Transformation Consulting',
+                        image: 'Image/Digital Transformation Consulting.png',
+                        description: 'Expert consulting services to help businesses digitize operations and implement modern technologies.',
+                        price: 'OMR 3,846 - OMR 19,231',
+                        rating: 4.9,
+                        reviews: 34,
+                        badge: 'Premium',
+                        features: [
+                            'Business process analysis',
+                            'Technology roadmap development',
+                            'Implementation support',
+                            'Change management',
+                            'ROI tracking and optimization'
+                        ],
+                        specs: {
+                            warranty: '6 Months',
+                            delivery: 'Project-based',
+                            minOrder: '1 Project',
+                            certification: 'ISO 9001'
+                        }
+                    }
+                ],
+                services: [
+                    {
+                        icon: 'fa-cloud',
+                        title: 'Cloud Services',
+                        description: 'Cloud migration, management, and optimization services for businesses of all sizes.'
+                    },
+                    {
+                        icon: 'fa-shield-alt',
+                        title: 'Cybersecurity',
+                        description: 'Comprehensive security solutions including threat detection, prevention, and response.'
+                    },
+                    {
+                        icon: 'fa-robot',
+                        title: 'AI & Automation',
+                        description: 'Implementation of AI solutions and business process automation for efficiency gains.'
+                    }
+                ],
+                opportunities: [
+                    {
+                        title: 'FinTech Innovation',
+                        description: 'Development of financial technology solutions for Oman\'s growing digital economy.'
+                    },
+                    {
+                        title: 'Smart City Technologies',
+                        description: 'IoT and smart city solutions for urban development projects across Oman.'
+                    },
+                    {
+                        title: 'E-Government Services',
+                        description: 'Digital transformation of government services and citizen engagement platforms.'
+                    }
+                ],
+                stats: {
+                    growth: '15%',
+                    gdpContribution: '5%',
+                    employment: '45,000+',
+                    startups: '200+',
+                    investment: 'OMR 115M+'
+                }
+            },
+            'agriculture': {
+                title: 'Agriculture',
+                subtitle: 'Farming & food production solutions for Oman\'s food security',
+                icon: 'fa-tractor',
+                color: '#008000',
+                tags: ['Farming', 'Food', 'Irrigation', 'Sustainability'],
+                overview: `Oman's agriculture sector is modernizing with advanced farming techniques, irrigation systems, and sustainable practices to enhance food security and reduce import dependency. The government is investing heavily in agricultural technology and infrastructure to support local food production.`,
+                headerImage: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                products: [
+                    {
+                        id: 1,
+                        name: 'Smart Irrigation Systems',
+                        image: 'Image/Smart Irrigation Systems.jpg',
+                        description: 'Automated irrigation systems with soil moisture sensors and weather-based controllers for water-efficient farming.',
+                        price: 'OMR 1,923 - OMR 9,615',
+                        rating: 4.7,
+                        reviews: 89,
+                        badge: 'Best Seller',
+                        features: [
+                            'Soil moisture sensors',
+                            'Weather-based automation',
+                            'Mobile app control',
+                            'Water usage analytics',
+                            'Solar-powered options'
+                        ],
+                        specs: {
+                            warranty: '3 Years',
+                            delivery: '10-15 Days',
+                            minOrder: '1 System',
+                            certification: 'ISO, CE'
+                        }
+                    },
+                    {
+                        id: 2,
+                        name: 'Greenhouse Structures',
+                        image: 'Image/Greenhouse Structures.jpg',
+                        description: 'Modern greenhouse structures with climate control systems for year-round crop production in Oman\'s climate.',
+                        price: 'OMR 7,692 - OMR 38,462',
+                        rating: 4.8,
+                        reviews: 45,
+                        badge: 'Premium',
+                        features: [
+                            'Climate control systems',
+                            'Shading and ventilation',
+                            'Drip irrigation included',
+                            'Pest protection netting',
+                            'Modular expandable design'
+                        ],
+                        specs: {
+                            warranty: '5 Years',
+                            delivery: '30-45 Days',
+                            minOrder: '1 Unit',
+                            certification: 'ISO'
+                        }
+                    },
+                    {
+                        id: 3,
+                        name: 'Hydroponic Systems',
+                        image: 'Image/Hydroponic Systems.jpg',
+                        description: 'Advanced hydroponic growing systems for soil-less cultivation of vegetables and herbs with maximum yield.',
+                        price: 'OMR 3,846 - OMR 23,077',
+                        rating: 4.9,
+                        reviews: 34,
+                        badge: 'New',
+                        features: [
+                            'NFT and DWC systems',
+                            'Automated nutrient dosing',
+                            'pH and EC monitoring',
+                            'LED grow lights',
+                            'Year-round production'
+                        ],
+                        specs: {
+                            warranty: '3 Years',
+                            delivery: '20-30 Days',
+                            minOrder: '1 System',
+                            certification: 'ISO, CE'
+                        }
+                    },
+                    {
+                        id: 4,
+                        name: 'Agricultural Drones',
+                        image: 'Image/Agricultural Drones.jpg',
+                        description: 'Professional drones for crop monitoring, spraying, and precision agriculture applications.',
+                        price: 'OMR 2,308 - OMR 11,538',
+                        rating: 4.6,
+                        reviews: 67,
+                        badge: 'New',
+                        features: [
+                            'Multispectral imaging',
+                            'Automated flight planning',
+                            'Precision spraying',
+                            'Crop health analysis',
+                            'Data reporting software'
+                        ],
+                        specs: {
+                            warranty: '2 Years',
+                            delivery: '7-10 Days',
+                            minOrder: '1 Unit',
+                            certification: 'CE, FAA'
+                        }
+                    }
+                ],
+                services: [
+                    {
+                        icon: 'fa-tint',
+                        title: 'Irrigation Solutions',
+                        description: 'Design and installation of efficient irrigation systems tailored to local conditions.'
+                    },
+                    {
+                        icon: 'fa-seedling',
+                        title: 'Crop Consulting',
+                        description: 'Expert advice on crop selection, planting schedules, and farming best practices.'
+                    },
+                    {
+                        icon: 'fa-chart-line',
+                        title: 'Market Access',
+                        description: 'Connecting farmers with buyers and distributors for local and export markets.'
+                    }
+                ],
+                opportunities: [
+                    {
+                        title: 'Vertical Farming',
+                        description: 'Investment in urban vertical farming facilities for year-round fresh produce production.'
+                    },
+                    {
+                        title: 'Organic Certification',
+                        description: 'Development of organic farming operations to meet growing demand for organic products.'
+                    },
+                    {
+                        title: 'Agricultural Technology',
+                        description: 'Adoption of precision agriculture technologies for improved efficiency and yield.'
+                    }
+                ],
+                stats: {
+                    growth: '6.5%',
+                    gdpContribution: '3%',
+                    employment: '120,000+',
+                    farms: '50,000+',
+                    production: 'OMR 462M+'
+                }
+            },
+            'tourism': {
+                title: 'Tourism',
+                subtitle: 'Hospitality & travel services for Oman\'s tourism growth',
+                icon: 'fa-umbrella-beach',
+                color: '#FF6B00',
+                tags: ['Hospitality', 'Travel', 'Hotels', 'Attractions'],
+                overview: `Oman's tourism sector is expanding rapidly, leveraging the country's rich cultural heritage, natural beauty, and strategic location to attract visitors from around the world. The government is investing in tourism infrastructure and promoting Oman as a premier travel destination.`,
+                headerImage: 'https://images.unsplash.com/photo-1530789253388-582c481c54b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                products: [
+                    {
+                        id: 1,
+                        name: 'Hotel Management Software',
+                        image: 'Image/Hotel Management Software.jpg',
+                        description: 'Comprehensive property management system for hotels with booking engine, channel management, and guest experience features.',
+                        price: 'OMR 3,846 - OMR 15,385',
+                        rating: 4.8,
+                        reviews: 78,
+                        badge: 'Best Seller',
+                        features: [
+                            'Online booking engine',
+                            'Channel manager integration',
+                            'Mobile check-in/out',
+                            'Guest messaging platform',
+                            'Revenue management tools'
+                        ],
+                        specs: {
+                            warranty: '1 Year',
+                            delivery: 'Immediate',
+                            minOrder: '1 License',
+                            certification: 'ISO 27001'
+                        }
+                    },
+                    {
+                        id: 2,
+                        name: 'Tour Operator Platform',
+                        image: 'Image/Tour Operator Platform.jpg',
+                        description: 'Tour and activity management system for tour operators with booking, inventory, and guide management.',
+                        price: 'OMR 2,308 - OMR 9,231',
+                        rating: 4.7,
+                        reviews: 45,
+                        badge: 'Premium',
+                        features: [
+                            'Tour booking system',
+                            'Guide scheduling',
+                            'Customer management',
+                            'Payment processing',
+                            'Multi-language support'
+                        ],
+                        specs: {
+                            warranty: '1 Year',
+                            delivery: 'Immediate',
+                            minOrder: '1 License',
+                            certification: 'ISO 27001'
+                        }
+                    },
+                    {
+                        id: 3,
+                        name: 'Eco-Lodge Construction',
+                        image: 'Image/Eco-Lodge Construction.jpg',
+                        description: 'Sustainable eco-lodge construction services using local materials and environmentally friendly designs.',
+                        price: 'OMR 76,923 - OMR 384,615',
+                        rating: 4.9,
+                        reviews: 23,
+                        badge: 'Industrial',
+                        features: [
+                            'Sustainable design',
+                            'Local materials',
+                            'Solar power integration',
+                            'Water conservation systems',
+                            'Minimal environmental impact'
+                        ],
+                        specs: {
+                            warranty: '10 Years',
+                            delivery: '6-12 Months',
+                            minOrder: '1 Project',
+                            certification: 'LEED, ESTIDAMA'
+                        }
+                    },
+                    {
+                        id: 4,
+                        name: 'Tourism Marketing Platform',
+                        image: 'Image/Tourism Marketing Platform.jpg',
+                        description: 'Digital marketing platform for tourism businesses with website builder, social media integration, and analytics.',
+                        price: 'OMR 1,538 - OMR 6,154',
+                        rating: 4.6,
+                        reviews: 89,
+                        badge: 'New',
+                        features: [
+                            'Website builder',
+                            'Social media management',
+                            'Email marketing',
+                            'Analytics dashboard',
+                            'Multi-language support'
+                        ],
+                        specs: {
+                            warranty: '1 Year',
+                            delivery: 'Immediate',
+                            minOrder: 'Annual Subscription',
+                            certification: 'ISO'
+                        }
+                    }
+                ],
+                services: [
+                    {
+                        icon: 'fa-hotel',
+                        title: 'Hospitality Management',
+                        description: 'Professional management services for hotels, resorts, and hospitality establishments.'
+                    },
+                    {
+                        icon: 'fa-route',
+                        title: 'Tour Development',
+                        description: 'Creation and management of tour packages and experiences showcasing Oman\'s attractions.'
+                    },
+                    {
+                        icon: 'fa-chart-pie',
+                        title: 'Tourism Marketing',
+                        description: 'Strategic marketing and promotion services to attract visitors to tourism businesses.'
+                    }
+                ],
+                opportunities: [
+                    {
+                        title: 'Luxury Resorts',
+                        description: 'Development of high-end resorts in scenic locations across Oman\'s coastline and mountains.'
+                    },
+                    {
+                        title: 'Adventure Tourism',
+                        description: 'Creation of adventure tourism experiences including hiking, diving, and desert safaris.'
+                    },
+                    {
+                        title: 'Cultural Tourism',
+                        description: 'Development of cultural experiences showcasing Oman\'s heritage, crafts, and traditions.'
+                    }
+                ],
+                stats: {
+                    growth: '12%',
+                    gdpContribution: '4%',
+                    employment: '60,000+',
+                    visitors: '3.5M+',
+                    hotels: '500+'
+                }
+            },
+            'healthcare': {
+                title: 'Healthcare',
+                subtitle: 'Medical equipment & services for Oman\'s healthcare sector',
+                icon: 'fa-hospital',
+                color: '#DB1616',
+                tags: ['Medical', 'Equipment', 'Services', 'Pharmaceuticals'],
+                overview: `Oman's healthcare sector is growing with investments in modern medical facilities, equipment, and services to meet the needs of the population and medical tourism. The government is expanding healthcare infrastructure and promoting private sector participation.`,
+                headerImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                products: [
+                    {
+                        id: 1,
+                        name: 'Diagnostic Imaging Systems',
+                        image: 'Image/Diagnostic Imaging Systems.jpg',
+                        description: 'Advanced MRI, CT, and X-ray systems for accurate medical diagnosis with AI-powered image analysis.',
+                        price: 'OMR 57,692 - OMR 269,231',
+                        rating: 4.9,
+                        reviews: 34,
+                        badge: 'Premium',
+                        features: [
+                            'High-resolution imaging',
+                            'AI-powered analysis',
+                            'Low radiation dose',
+                            'Patient comfort design',
+                            'Cloud storage integration'
+                        ],
+                        specs: {
+                            warranty: '5 Years',
+                            delivery: '60-90 Days',
+                            minOrder: '1 System',
+                            certification: 'FDA, CE, ISO'
+                        }
+                    },
+                    {
+                        id: 2,
+                        name: 'Hospital Information System',
+                        image: 'Image/Hospital Information System.jpg',
+                        description: 'Comprehensive HIS with EMR, patient management, billing, and laboratory integration for healthcare facilities.',
+                        price: 'OMR 11,538 - OMR 46,154',
+                        rating: 4.8,
+                        reviews: 56,
+                        badge: 'Best Seller',
+                        features: [
+                            'Electronic Medical Records',
+                            'Patient management',
+                            'Billing and insurance',
+                            'Laboratory integration',
+                            'Mobile app for patients'
+                        ],
+                        specs: {
+                            warranty: '2 Years',
+                            delivery: '30-45 Days',
+                            minOrder: '1 License',
+                            certification: 'ISO 27001, HIPAA'
+                        }
+                    },
+                    {
+                        id: 3,
+                        name: 'Surgical Equipment',
+                        image: 'Image/Surgical Equipment.jpg',
+                        description: 'Advanced surgical instruments and equipment including robotic surgery systems and minimally invasive tools.',
+                        price: 'OMR 3,846 - OMR 115,385',
+                        rating: 4.9,
+                        reviews: 42,
+                        badge: 'Premium',
+                        features: [
+                            'Robotic surgery systems',
+                            'Minimally invasive tools',
+                            'Sterilization compatible',
+                            'Ergonomic design',
+                            'Training included'
+                        ],
+                        specs: {
+                            warranty: '3 Years',
+                            delivery: '30-60 Days',
+                            minOrder: '1 Unit',
+                            certification: 'FDA, CE, ISO'
+                        }
+                    },
+                    {
+                        id: 4,
+                        name: 'Telemedicine Platform',
+                        image: 'Image/Telemedicine Platform.jpg',
+                        description: 'Secure telemedicine platform for remote consultations with video calls, e-prescriptions, and patient records.',
+                        price: 'OMR 2,308 - OMR 9,231',
+                        rating: 4.7,
+                        reviews: 89,
+                        badge: 'New',
+                        features: [
+                            'HD video consultations',
+                            'E-prescriptions',
+                            'Secure messaging',
+                            'Integration with HIS',
+                            'Mobile apps included'
+                        ],
+                        specs: {
+                            warranty: '1 Year',
+                            delivery: 'Immediate',
+                            minOrder: 'Annual Subscription',
+                            certification: 'ISO 27001, HIPAA'
+                        }
+                    }
+                ],
+                services: [
+                    {
+                        icon: 'fa-stethoscope',
+                        title: 'Clinical Services',
+                        description: 'Medical services including diagnostics, treatment, and specialized care across multiple disciplines.'
+                    },
+                    {
+                        icon: 'fa-tools',
+                        title: 'Equipment Maintenance',
+                        description: 'Preventive and corrective maintenance services for medical equipment with certified technicians.'
+                    },
+                    {
+                        icon: 'fa-chart-line',
+                        title: 'Healthcare Consulting',
+                        description: 'Strategic consulting for healthcare facilities including planning, accreditation, and quality improvement.'
+                    }
+                ],
+                opportunities: [
+                    {
+                        title: 'Medical Tourism',
+                        description: 'Development of specialized medical facilities to attract international patients for treatment.'
+                    },
+                    {
+                        title: 'Telemedicine',
+                        description: 'Expansion of remote healthcare services to improve access in underserved areas.'
+                    },
+                    {
+                        title: 'Preventive Healthcare',
+                        description: 'Investment in wellness and preventive medicine programs for the Omani population.'
+                    }
+                ],
+                stats: {
+                    growth: '9%',
+                    gdpContribution: '3.5%',
+                    employment: '35,000+',
+                    hospitals: '70+',
+                    clinics: '1,200+'
                 }
             }
         };
@@ -3609,12 +5369,100 @@
             });
         });
         
+        // Product Modal Functions
+        function showProductModal(product) {
+            const modal = document.getElementById('productModal');
+            document.getElementById('modalProductImage').style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5)), url('${product.image}')`;
+            document.getElementById('modalProductBadge').textContent = product.badge;
+            document.getElementById('modalProductTitle').textContent = product.name;
+            document.getElementById('modalProductPrice').textContent = product.price;
+            document.getElementById('modalProductRating').textContent = `${product.rating} (${product.reviews} reviews)`;
+            document.getElementById('modalProductDescription').textContent = product.description;
+            
+            // Set stars
+            const starsContainer = document.getElementById('modalProductStars');
+            starsContainer.innerHTML = '';
+            const fullStars = Math.floor(product.rating);
+            const hasHalfStar = product.rating % 1 >= 0.5;
+            
+            for (let i = 0; i < 5; i++) {
+                if (i < fullStars) {
+                    starsContainer.innerHTML += '<i class="fas fa-star"></i>';
+                } else if (i === fullStars && hasHalfStar) {
+                    starsContainer.innerHTML += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    starsContainer.innerHTML += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            // Set features
+            const featuresList = document.getElementById('modalProductFeatures');
+            featuresList.innerHTML = '';
+            product.features.forEach(feature => {
+                featuresList.innerHTML += `<li><i class="fas fa-check-circle"></i> ${feature}</li>`;
+            });
+            
+            // Set specs
+            const specsContainer = document.getElementById('modalProductSpecs');
+            specsContainer.innerHTML = `
+                <div class="product-modal-spec-item">
+                    <div class="product-modal-spec-label">Warranty</div>
+                    <div class="product-modal-spec-value">${product.specs.warranty}</div>
+                </div>
+                <div class="product-modal-spec-item">
+                    <div class="product-modal-spec-label">Delivery</div>
+                    <div class="product-modal-spec-value">${product.specs.delivery}</div>
+                </div>
+                <div class="product-modal-spec-item">
+                    <div class="product-modal-spec-label">Min. Order</div>
+                    <div class="product-modal-spec-value">${product.specs.minOrder}</div>
+                </div>
+                <div class="product-modal-spec-item">
+                    <div class="product-modal-spec-label">Certification</div>
+                    <div class="product-modal-spec-value">${product.specs.certification}</div>
+                </div>
+            `;
+            
+            // Set inquiry button
+            const inquiryBtn = document.getElementById('modalProductInquiry');
+            inquiryBtn.href = '#contact';
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function hideProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Close modal when clicking close button
+        document.getElementById('closeProductModal').addEventListener('click', hideProductModal);
+        
+        // Close modal when clicking outside
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideProductModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hideProductModal();
+            }
+        });
+        
         // Show Industries Detail Page
         function showIndustryDetail(industryId) {
             // Hide all main content
             document.querySelectorAll('main section').forEach(section => {
                 section.style.display = 'none';
             });
+            
+            // Hide all articles page
+            document.getElementById('all-articles-page').style.display = 'none';
             
             // Hide main header
             document.querySelector('header').style.display = 'none';
@@ -3626,6 +5474,12 @@
             // Update industry detail content
             const industry = industryData[industryId];
             if (industry) {
+                // Update header with industry-specific image
+                const headerElement = document.querySelector('.industry-detail-header');
+                headerElement.style.backgroundImage = `url('${industry.headerImage}')`;
+                headerElement.style.backgroundSize = 'cover';
+                headerElement.style.backgroundPosition = 'center';
+                
                 document.getElementById('industry-detail-title').textContent = industry.title;
                 document.getElementById('industry-detail-subtitle').textContent = industry.subtitle;
                 document.getElementById('industry-detail-icon').innerHTML = `<i class="fas ${industry.icon}"></i>`;
@@ -3660,34 +5514,80 @@
                     </div>
                 `;
                 
+                // Update products with images and click handlers if available
+                const productsContainer = document.getElementById('industry-products');
+                if (productsContainer && industry.products && industry.products.length > 0) {
+                    productsContainer.innerHTML = '';
+                    industry.products.forEach(product => {
+                        const productCard = document.createElement('div');
+                        productCard.className = 'product-card';
+                        productCard.setAttribute('data-product-id', product.id);
+                        productCard.innerHTML = `
+                            <div class="product-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)), url('${product.image}')">
+                                <span class="product-badge">${product.badge}</span>
+                            </div>
+                            <div class="product-content">
+                                <h4 class="product-title">${product.name}</h4>
+                                <p class="product-description">${product.description.substring(0, 80)}...</p>
+                                <div class="product-meta">
+                                    <span class="product-price">${product.price}</span>
+                                    <div class="product-rating">
+                                        <i class="fas fa-star"></i> ${product.rating}
+                                    </div>
+                                </div>
+                                <div class="mt-3 text-center">
+                                    <span class="text-xs text-[#DB1616] font-semibold">Click for details <i class="fas fa-info-circle ml-1"></i></span>
+                                </div>
+                            </div>
+                        `;
+                        
+                        // Add click handler to show product details
+                        productCard.addEventListener('click', function() {
+                            showProductModal(product);
+                        });
+                        
+                        productsContainer.appendChild(productCard);
+                    });
+                } else {
+                    productsContainer.innerHTML = '<p class="text-gray-500 text-center py-8">No products available for this industry at the moment.</p>';
+                }
+                
                 // Update services
                 const servicesContainer = document.getElementById('industry-services');
-                servicesContainer.innerHTML = '';
-                industry.services.forEach(service => {
-                    const serviceItem = document.createElement('li');
-                    serviceItem.className = 'industry-feature-item';
-                    serviceItem.innerHTML = `
-                        <div class="feature-icon"><i class="fas ${service.icon}"></i></div>
-                        <div class="feature-content">
-                            <h4>${service.title}</h4>
-                            <p>${service.description}</p>
-                        </div>
-                    `;
-                    servicesContainer.appendChild(serviceItem);
-                });
+                if (servicesContainer && industry.services && industry.services.length > 0) {
+                    servicesContainer.innerHTML = '';
+                    industry.services.forEach(service => {
+                        const serviceItem = document.createElement('li');
+                        serviceItem.className = 'industry-feature-item';
+                        serviceItem.innerHTML = `
+                            <div class="feature-icon"><i class="fas ${service.icon}"></i></div>
+                            <div class="feature-content">
+                                <h4>${service.title}</h4>
+                                <p>${service.description}</p>
+                            </div>
+                        `;
+                        servicesContainer.appendChild(serviceItem);
+                    });
+                } else {
+                    servicesContainer.innerHTML = '<p class="text-gray-500 text-center py-8">Services information coming soon.</p>';
+                }
                 
                 // Update opportunities
                 const opportunitiesContainer = document.getElementById('industry-opportunities');
-                opportunitiesContainer.innerHTML = '';
-                industry.opportunities.forEach(opportunity => {
-                    const opportunityItem = document.createElement('div');
-                    opportunityItem.className = 'opportunity-item';
-                    opportunityItem.innerHTML = `
-                        <h4>${opportunity.title}</h4>
-                        <p>${opportunity.description}</p>
-                    `;
-                    opportunitiesContainer.appendChild(opportunityItem);
-                });
+                if (opportunitiesContainer && industry.opportunities && industry.opportunities.length > 0) {
+                    opportunitiesContainer.innerHTML = '';
+                    industry.opportunities.forEach(opportunity => {
+                        const opportunityItem = document.createElement('div');
+                        opportunityItem.className = 'opportunity-item';
+                        opportunityItem.innerHTML = `
+                            <h4>${opportunity.title}</h4>
+                            <p>${opportunity.description}</p>
+                        `;
+                        opportunitiesContainer.appendChild(opportunityItem);
+                    });
+                } else {
+                    opportunitiesContainer.innerHTML = '<p class="text-gray-500 text-center py-8">Opportunities information coming soon.</p>';
+                }
             }
             
             // Scroll to top
@@ -3706,7 +5606,39 @@
             hideAllAuthPages();
         }
         
-        // Back to industries
+        // Show All Articles Page
+        function showAllArticlesPage() {
+            // Hide all main sections
+            document.querySelectorAll('main section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Hide industries detail container
+            document.getElementById('industries-detail-container').style.display = 'none';
+            
+            // Show main header
+            document.querySelector('header').style.display = 'block';
+            
+            // Show all articles page
+            document.getElementById('all-articles-page').style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+            
+            // Close auth pages if open
+            hideAllAuthPages();
+        }
+        
+        // Back to Industries
         document.getElementById('backToIndustries').addEventListener('click', function(e) {
             e.preventDefault();
             
@@ -3723,6 +5655,31 @@
             
             // Show industries section
             showPage('industries');
+            
+            // Hide any open modals
+            hideProductModal();
+        });
+        
+        // Back to Blog from All Articles
+        document.getElementById('backToBlog').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Hide all articles page
+            document.getElementById('all-articles-page').style.display = 'none';
+            
+            // Show all main sections
+            document.querySelectorAll('main section').forEach(section => {
+                section.style.display = 'block';
+            });
+            
+            // Show blog section
+            showPage('blog');
+        });
+        
+        // View All Articles button
+        document.getElementById('viewAllArticles').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAllArticlesPage();
         });
         
         // Industry card click handlers
@@ -3825,6 +5782,9 @@
         
         // Page Navigation System for main sections
         function showPage(pageId) {
+            // Hide all articles page
+            document.getElementById('all-articles-page').style.display = 'none';
+            
             // Show main header
             document.querySelector('header').style.display = 'block';
             
@@ -3878,6 +5838,9 @@
             // Hide industries detail container
             document.getElementById('industries-detail-container').style.display = 'none';
             
+            // Hide all articles page
+            document.getElementById('all-articles-page').style.display = 'none';
+            
             // Show main header
             document.querySelector('header').style.display = 'block';
             
@@ -3902,7 +5865,7 @@
         }
         
         // Navigation link click handlers for main sections
-        document.querySelectorAll('a[href^="#"]:not([id^="open"]):not([id^="switch"]):not([id^="close"]):not(.auth-link a):not(#view-all-industries):not(#backToIndustries):not(.industry-card button)').forEach(anchor => {
+        document.querySelectorAll('a[href^="#"]:not([id^="open"]):not([id^="switch"]):not([id^="close"]):not(.auth-link a):not(#view-all-industries):not(#backToIndustries):not(.industry-card button):not(#viewAllArticles):not(#backToBlog)').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 
